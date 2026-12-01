@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-09-26T19:49:14Z'
-updated: '2026-09-26T19:54:49Z'
 parent: canon-c6ac
 tags:
 - library

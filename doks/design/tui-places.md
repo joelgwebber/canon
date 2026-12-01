@@ -6,7 +6,7 @@ tags:
 - tui
 - design
 - api
-description: 'Now, Library and Sources replace the tabs; the pane shows the row under the cursor; every kind gets a local detail; one protocol behind TUI, CLI and MCP. Read before changing the TUI''s structure or adding a protocol op.'
+description: Now, Library and Sources replace the tabs; the pane shows the row under the cursor; every kind gets a local detail; one protocol behind TUI, CLI and MCP. Read before changing the TUI's structure or adding a protocol op.
 ---
 
 # The canon TUI, third pass: three places and a pane that follows

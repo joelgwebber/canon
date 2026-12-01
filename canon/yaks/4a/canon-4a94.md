@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-09-22T02:01:37Z'
-updated: '2026-09-22T03:11:16Z'
 parent: canon-16b7
 tags:
 - architecture

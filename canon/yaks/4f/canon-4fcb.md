@@ -5,7 +5,6 @@ status: shorn
 type: bug
 priority: 3
 created: '2026-09-28T12:47:29Z'
-updated: '2026-09-28T14:06:27Z'
 verify: cargo test -p canon-tidal transient_segment_failures_are_retried && cargo test -p canon-core mid_way
 ---
 

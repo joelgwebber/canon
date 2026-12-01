@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-10-01T01:21:29Z'
-updated: '2026-10-01T01:36:43Z'
 parent: canon-65f7
 tags:
 - library

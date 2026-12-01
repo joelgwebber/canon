@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 1
 created: '2026-09-22T02:01:38Z'
-updated: '2026-09-23T02:34:38Z'
 parent: canon-7718
 tags:
 - discovery

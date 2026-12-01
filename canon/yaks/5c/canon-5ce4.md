@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-10-17T19:15:46Z'
-updated: '2026-10-18T04:18:48Z'
 parent: canon-88a7
 source: arch
 ---

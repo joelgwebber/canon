@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-09-26T21:14:16Z'
-updated: '2026-09-26T21:18:45Z'
 parent: canon-c6ac
 tags:
 - spotify

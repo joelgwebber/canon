@@ -5,7 +5,6 @@ status: shorn
 type: feature
 priority: 2
 created: '2026-11-21T18:11:05Z'
-updated: '2026-11-27T01:40:43Z'
 parent: canon-0022
 tags:
 - tui

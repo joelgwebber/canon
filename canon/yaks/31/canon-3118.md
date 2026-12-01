@@ -5,11 +5,10 @@ status: shorn
 type: bug
 priority: 2
 created: '2026-10-01T11:40:40Z'
-updated: '2026-10-01T11:52:31Z'
 tags:
 - library
 - playlist
-verify: cargo test -p canon-spotify catalog::
+verify: 'cargo test -p canon-spotify catalog::'
 ---
 
 Spotify's is particularly bad, taking ~30s at times to fetch remote playlists every time they're requested. At a minimum, we need some degree of local caching, without adding any more complexity than necessary (the fact that they're read-only should help).

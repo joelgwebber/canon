@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-11-21T04:22:25Z'
-updated: '2026-11-21T04:54:10Z'
 tags:
 - tui
 verify: cargo test -p canon-tui

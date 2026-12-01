@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 3
 created: '2026-09-22T02:47:45Z'
-updated: '2026-09-26T21:23:28Z'
 tags:
 - spotify
 - research

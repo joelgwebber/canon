@@ -5,7 +5,6 @@ status: hairy
 type: feature
 priority: 2
 created: '2026-10-17T19:15:46Z'
-updated: '2026-10-17T22:14:41Z'
 parent: canon-88a7
 depends_on:
 - canon-1ad8

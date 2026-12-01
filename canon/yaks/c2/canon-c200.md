@@ -5,7 +5,6 @@ status: shorn
 type: bug
 priority: 1
 created: '2026-09-24T15:40:56Z'
-updated: '2026-09-24T18:48:47Z'
 verify: 'grep -q "Cast: drops our live stream" docs/device-quirks.md && cargo test -p canon-sink --quiet'
 ---
 

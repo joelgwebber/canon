@@ -5,7 +5,6 @@ status: shorn
 type: bug
 priority: 2
 created: '2026-09-23T20:52:50Z'
-updated: '2026-09-23T20:57:37Z'
 parent: canon-7718
 tags:
 - sink

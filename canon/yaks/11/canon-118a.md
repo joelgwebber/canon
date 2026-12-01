@@ -5,7 +5,6 @@ status: shorn
 type: bug
 priority: 2
 created: '2026-09-27T23:42:49Z'
-updated: '2026-09-27T23:56:37Z'
 verify: cargo test -p canon-core fail
 ---
 

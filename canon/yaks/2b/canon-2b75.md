@@ -5,7 +5,6 @@ status: shorn
 type: idea
 priority: 3
 created: '2026-11-21T19:15:45Z'
-updated: '2026-11-27T01:08:02Z'
 parent: canon-1fb0
 tags:
 - api

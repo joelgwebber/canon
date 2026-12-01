@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-11-21T16:17:15Z'
-updated: '2026-11-21T16:19:18Z'
 parent: canon-032a
 tags:
 - tui

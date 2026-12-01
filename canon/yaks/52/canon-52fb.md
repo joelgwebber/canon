@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 3
 created: '2026-09-24T21:28:12Z'
-updated: '2026-09-25T22:54:41Z'
 parent: canon-b3a5
 tags:
 - spotify

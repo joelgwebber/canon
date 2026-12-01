@@ -5,7 +5,6 @@ status: hairy
 type: bug
 priority: 2
 created: '2026-10-18T15:38:15Z'
-updated: '2026-10-18T15:38:15Z'
 parent: canon-88a7
 source: arch
 ---

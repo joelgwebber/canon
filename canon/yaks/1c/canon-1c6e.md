@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-11-21T04:48:21Z'
-updated: '2026-11-21T17:46:54Z'
 parent: canon-3c5e
 depends_on:
 - canon-032a

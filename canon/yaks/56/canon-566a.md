@@ -5,7 +5,6 @@ status: shorn
 type: bug
 priority: 1
 created: '2026-10-01T12:19:52Z'
-updated: '2026-10-01T12:41:47Z'
 verify: cargo test --workspace
 ---
 

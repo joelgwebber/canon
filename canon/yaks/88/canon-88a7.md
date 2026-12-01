@@ -5,7 +5,6 @@ status: shaving
 type: idea
 priority: 1
 created: '2026-10-15T03:48:30Z'
-updated: '2026-10-18T15:38:15Z'
 source: arch
 ---
 

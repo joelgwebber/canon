@@ -5,7 +5,6 @@ status: hairy
 type: bug
 priority: 2
 created: '2026-11-12T19:23:19Z'
-updated: '2026-11-12T19:31:36Z'
 tags:
 - audio
 ---

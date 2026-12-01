@@ -5,7 +5,6 @@ status: shaving
 type: bug
 priority: 2
 created: '2026-10-04T16:24:10Z'
-updated: '2026-10-04T16:51:14Z'
 parent: canon-5303
 depends_on:
 - canon-9bce

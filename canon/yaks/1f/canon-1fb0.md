@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-11-27T00:25:43Z'
-updated: '2026-11-27T01:08:02Z'
 parent: canon-3c5e
 tags:
 - api

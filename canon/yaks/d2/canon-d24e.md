@@ -5,7 +5,6 @@ status: shaving
 type: bug
 priority: 1
 created: '2026-11-08T15:35:18Z'
-updated: '2026-11-08T15:38:26Z'
 parent: canon-5303
 tags:
 - cast

@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 1
 created: '2026-09-22T02:01:38Z'
-updated: '2026-09-22T15:38:34Z'
 parent: canon-b192
 tags:
 - audio

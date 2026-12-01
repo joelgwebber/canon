@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 1
 created: '2026-10-17T19:15:46Z'
-updated: '2026-10-17T19:28:15Z'
 parent: canon-88a7
 source: arch
 verify: test "$(cargo tree -p canon-tui -e normal | grep -c rusqlite)" = 0 && cargo test -p canon-protocol -p canon-tui -p canon-api -p canon-library

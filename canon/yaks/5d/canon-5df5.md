@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-09-23T00:24:01Z'
-updated: '2026-09-23T00:42:44Z'
 parent: canon-dde4
 tags:
 - audio

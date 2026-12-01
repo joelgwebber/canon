@@ -5,7 +5,6 @@ status: shorn
 type: feature
 priority: 1
 created: '2026-09-22T02:01:37Z'
-updated: '2026-09-22T21:32:49Z'
 tags:
 - architecture
 ---

@@ -5,7 +5,6 @@ status: hairy
 type: task
 priority: 3
 created: '2026-09-23T00:24:18Z'
-updated: '2026-09-23T17:04:54Z'
 depends_on:
 - canon-dde4
 tags:

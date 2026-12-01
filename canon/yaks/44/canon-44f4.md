@@ -5,7 +5,6 @@ status: shorn
 type: bug
 priority: 1
 created: '2026-09-23T14:50:28Z'
-updated: '2026-09-23T16:13:26Z'
 parent: canon-7718
 depends_on:
 - canon-583a

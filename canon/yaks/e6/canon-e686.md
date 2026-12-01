@@ -5,7 +5,6 @@ status: hairy
 type: feature
 priority: 2
 created: '2026-09-25T13:47:16Z'
-updated: '2026-09-25T13:47:16Z'
 ---
 
 We need some way of being notified when BT controls (play/pause/etc) are used, so we can redirect them to the core.

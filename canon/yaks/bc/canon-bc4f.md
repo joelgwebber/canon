@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 1
 created: '2026-09-27T18:27:22Z'
-updated: '2026-09-28T00:27:26Z'
 parent: canon-f495
 tags:
 - macos

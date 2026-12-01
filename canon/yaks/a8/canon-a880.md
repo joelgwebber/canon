@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 1
 created: '2026-09-22T02:01:38Z'
-updated: '2026-09-22T03:33:29Z'
 parent: canon-94cc
 tags:
 - tidal

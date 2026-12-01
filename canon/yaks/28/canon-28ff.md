@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 1
 created: '2026-10-01T13:07:53Z'
-updated: '2026-10-01T13:33:17Z'
 parent: canon-9c5d
 tags:
 - tui

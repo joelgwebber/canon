@@ -5,7 +5,6 @@ status: hairy
 type: task
 priority: 2
 created: '2026-10-18T19:09:56Z'
-updated: '2026-10-18T19:09:56Z'
 parent: canon-88a7
 source: arch
 ---

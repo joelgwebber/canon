@@ -5,7 +5,6 @@ status: shorn
 type: idea
 priority: 3
 created: '2026-11-21T19:09:30Z'
-updated: '2026-11-27T01:40:42Z'
 parent: canon-44f1
 tags:
 - tui

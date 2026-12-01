@@ -5,10 +5,9 @@ status: shorn
 type: bug
 priority: 2
 created: '2026-10-01T12:06:17Z'
-updated: '2026-10-01T12:13:14Z'
 tags:
 - library
-verify: cargo test -p canon-spotify catalog::
+verify: 'cargo test -p canon-spotify catalog::'
 ---
 
 If this is an API perf issue, we could make providing track counts at the top-level optional for services.

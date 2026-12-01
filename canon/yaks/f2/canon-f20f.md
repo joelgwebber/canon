@@ -5,7 +5,6 @@ status: hairy
 type: task
 priority: 3
 created: '2026-11-21T19:54:16Z'
-updated: '2026-11-21T19:54:16Z'
 tags:
 - tui
 ---

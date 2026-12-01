@@ -5,7 +5,6 @@ status: shaving
 type: bug
 priority: 1
 created: '2026-11-11T18:16:03Z'
-updated: '2026-11-11T18:22:39Z'
 tags:
 - cast
 - sink

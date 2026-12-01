@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-09-23T21:38:54Z'
-updated: '2026-09-23T21:50:10Z'
 parent: canon-23f5
 tags:
 - state

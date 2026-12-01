@@ -5,7 +5,6 @@ status: shorn
 type: idea
 priority: 3
 created: '2026-11-21T19:42:43Z'
-updated: '2026-11-27T02:49:43Z'
 parent: canon-b3d3
 tags:
 - tui

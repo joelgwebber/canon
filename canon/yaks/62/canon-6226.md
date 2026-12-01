@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-10-01T03:37:34Z'
-updated: '2026-10-01T03:40:40Z'
 tags:
 - settings
 - daemon

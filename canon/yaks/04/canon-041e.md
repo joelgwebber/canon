@@ -5,7 +5,6 @@ status: shorn
 type: bug
 priority: 1
 created: '2026-09-27T17:58:12Z'
-updated: '2026-09-27T18:44:08Z'
 tags:
 - stream
 - cast

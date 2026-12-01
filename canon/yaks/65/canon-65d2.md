@@ -5,7 +5,6 @@ status: shorn
 type: feature
 priority: 1
 created: '2026-10-17T19:15:46Z'
-updated: '2026-10-17T20:56:02Z'
 parent: canon-88a7
 depends_on:
 - canon-973d

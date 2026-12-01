@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-09-23T14:51:02Z'
-updated: '2026-09-23T20:55:02Z'
 parent: canon-4185
 tags:
 - arch

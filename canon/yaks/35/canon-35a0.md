@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-09-26T22:05:04Z'
-updated: '2026-09-26T22:12:32Z'
 parent: canon-880e
 tags:
 - library

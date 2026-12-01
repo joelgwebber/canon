@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-11-21T04:20:50Z'
-updated: '2026-11-21T05:07:07Z'
 tags:
 - tui
 needs: agent

@@ -5,7 +5,6 @@ status: shorn
 type: bug
 priority: 2
 created: '2026-10-18T15:05:05Z'
-updated: '2026-10-18T15:07:55Z'
 parent: canon-88a7
 source: arch
 ---

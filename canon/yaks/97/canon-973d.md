@@ -5,7 +5,6 @@ status: shorn
 type: feature
 priority: 1
 created: '2026-10-17T19:15:46Z'
-updated: '2026-10-18T04:18:48Z'
 parent: canon-88a7
 source: arch
 verify: cargo test -p canon-core restor && cargo test -p canon-library player_queue && cargo test -p canon-library merging_a_track_repoints && cargo test -p canon-daemon players && cargo test -p canon-api --test control_plane

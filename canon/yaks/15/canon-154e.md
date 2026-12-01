@@ -5,7 +5,6 @@ status: hairy
 type: bug
 priority: 2
 created: '2026-09-23T20:41:21Z'
-updated: '2026-11-12T19:31:35Z'
 parent: canon-b192
 tags:
 - audio

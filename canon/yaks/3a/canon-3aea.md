@@ -5,7 +5,6 @@ status: dead
 type: task
 priority: 3
 created: '2026-09-23T16:55:41Z'
-updated: '2026-09-23T19:06:38Z'
 parent: canon-7718
 depends_on:
 - canon-685a

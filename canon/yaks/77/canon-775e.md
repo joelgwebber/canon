@@ -5,7 +5,6 @@ status: shorn
 type: bug
 priority: 1
 created: '2026-10-01T03:57:00Z'
-updated: '2026-10-02T03:12:21Z'
 tags:
 - cast
 - linux

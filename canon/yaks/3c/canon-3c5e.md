@@ -5,7 +5,6 @@ status: shaving
 type: feature
 priority: 2
 created: '2026-11-21T04:48:13Z'
-updated: '2026-11-27T00:26:17Z'
 tags:
 - tui
 ---

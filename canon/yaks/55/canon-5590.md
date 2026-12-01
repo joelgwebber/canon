@@ -5,7 +5,6 @@ status: shorn
 type: idea
 priority: 3
 created: '2026-11-21T19:50:52Z'
-updated: '2026-11-27T03:20:17Z'
 parent: canon-a34e
 tags:
 - tui
