@@ -12,7 +12,7 @@ tags:
 verify: cargo test -p canon-library playlist
 ---
 
-Playlists live in canon (never created upstream; export is canon-65f7). Schema v2: playlists(id, name, created_at, updated_at), playlist_tracks(playlist, position, track). Ops: playlists, playlist {id}, playlist_create {name, items?}, playlist_rename, playlist_delete, playlist_add {id, items, at?}, playlist_remove {id, index}, playlist_move; a playlist is an ItemRef that expands to its tracks, so queue_add plays it. canon control commands to match.
+Playlists live in canon (never created upstream; export is [canon-65f7](/canon/yaks/65/canon-65f7.md)). Schema v2: playlists(id, name, created_at, updated_at), playlist_tracks(playlist, position, track). Ops: playlists, playlist {id}, playlist_create {name, items?}, playlist_rename, playlist_delete, playlist_add {id, items, at?}, playlist_remove {id, index}, playlist_move; a playlist is an ItemRef that expands to its tracks, so queue_add plays it. canon control commands to match.
 
 #### 2026-09-23T22:06:02Z
 

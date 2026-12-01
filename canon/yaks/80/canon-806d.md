@@ -18,7 +18,7 @@ Today `Effect` and `EngineEvent` travel over an in-process mpsc between the acto
 
 Also: an executor disconnecting puts its actor into a disconnected/paused state (no fail-back to local; there is no local on the server).
 
-Parent decisions: canon-88a7.
+Parent decisions: [canon-88a7](/canon/yaks/88/canon-88a7.md).
 
 #### 2026-10-17T20:48:43Z
 
@@ -68,7 +68,7 @@ Hardware check needed once these commits are on Joel's checkout (needs the real 
 *delta:The Great Decoupling*
 
 Live, Joel's state dir (test daemon 7399/7347):
-- Server's own controller as executor: local-output session on Tidal passed (see canon-5ce4's note: play, seek, pause/resume, gapless).
+- Server's own controller as executor: local-output session on Tidal passed (see [canon-5ce4](/canon/yaks/5c/canon-5ce4.md)'s note: play, seek, pause/resume, gapless).
 - Tunes: `sink Tunes` → `cast load: Failed to load media. It never fetched a stream from http://192.168.0.27:7347/1`; `Tunes@dlna` → not reachable over dlna. Cause: ufw allows only 7346 from the LAN (`### tuple ### allow tcp 7346 … canon`), and the test daemon must use 7347 because Joel's daemon holds 7346. Not a regression signal either way.
 
 #### 2026-10-18T04:18:48Z

@@ -37,7 +37,7 @@ Design decision 1 of [the player design](/doks/design/tui-player.md#decisions): 
 - **Cache** on disk: `<state_dir>/art/<sha256(url)>-<bucket>.jpg`, written atomically (temp + rename); a hit never touches the network. Fetch the original with the `reqwest` the daemon already has; resize with the `image` crate (new dependency: you may add it to the workspace `Cargo.toml` and `crates/canon-daemon/Cargo.toml`, `default-features = false`, jpeg + png decoding and jpeg encoding only, and the resulting `Cargo.lock` change. No other manifest edits.) A fetch failure is `502` and caches nothing.
 - **Auth**: as the WebSocket is admitted (`admit` in `server.rs`): an `Access::Open` server serves anyone; a `Paired` one wants a paired player's `Authorization: Bearer` token. Reuse, don't fork, that check.
 
-Out of scope: `crates/canon-tui` (the art phase, canon-ed4b, consumes this later); the library schema (`schema.rs`: no migration); any other route; the other worker's history work (canon-1c6e).
+Out of scope: `crates/canon-tui` (the art phase, [canon-ed4b](/canon/yaks/ed/canon-ed4b.md), consumes this later); the library schema (`schema.rs`: no migration); any other route; the other worker's history work ([canon-1c6e](/canon/yaks/1c/canon-1c6e.md)).
 
 ## Evidence
 

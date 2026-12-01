@@ -18,4 +18,4 @@ After the split, whatever drives a speaker must stay running: closing a laptop t
 
 *delta:The Great Decoupling*
 
-Implemented as `canon player --headless` (canon-1ad8's binary): executor only, reconnects with backoff 1s→30s when the server goes. Verified live against a test server (reconnect attempts logged). Not verified: running on a box with no audio device (renderers only) — the controller already handles 'no local output' as before, but needs the real box.
+Implemented as `canon player --headless` ([canon-1ad8](/canon/yaks/1a/canon-1ad8.md)'s binary): executor only, reconnects with backoff 1s→30s when the server goes. Verified live against a test server (reconnect attempts logged). Not verified: running on a box with no audio device (renderers only) — the controller already handles 'no local output' as before, but needs the real box.

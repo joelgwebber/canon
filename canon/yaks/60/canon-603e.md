@@ -27,7 +27,7 @@ Designed in [the third pass](/doks/design/tui-places.md) with Joel, 2026-11-21; 
 
 *herd-player*
 
-Built by step 2 (canon-44f1, a0fc420): three places, Now / Library / Sources, with Library's kinds as a visible row and Sources as one grouped list in place of nested shelves. Evidence on canon-44f1.
+Built by step 2 ([canon-44f1](/canon/yaks/44/canon-44f1.md), a0fc420): three places, Now / Library / Sources, with Library's kinds as a visible row and Sources as one grouped list in place of nested shelves. Evidence on [canon-44f1](/canon/yaks/44/canon-44f1.md).
 
 #### 2026-11-27T01:40:42Z
 

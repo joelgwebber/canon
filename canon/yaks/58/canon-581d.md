@@ -14,13 +14,13 @@ tags:
 verify: cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace && cargo build --workspace
 ---
 
-Not asked for -- a related gap noticed while scoping canon-9c5d. Today only canon control's 'pl new <name>' can make an empty playlist; the TUI's only playlist-creation path is copying a source into a new one (c). Once canon-4c6e's prompt exists, a key on the Playlists tab's own 'mine' listing (not on a row) could call playlist_create with an empty item list and the typed name. Low priority; do it only if it falls out cheaply alongside the others, or defer.
+Not asked for -- a related gap noticed while scoping [canon-9c5d](/canon/yaks/9c/canon-9c5d.md). Today only canon control's 'pl new <name>' can make an empty playlist; the TUI's only playlist-creation path is copying a source into a new one (c). Once [canon-4c6e](/canon/yaks/4c/canon-4c6e.md)'s prompt exists, a key on the Playlists tab's own 'mine' listing (not on a row) could call playlist_create with an empty item list and the typed name. Low priority; do it only if it falls out cheaply alongside the others, or defer.
 
 #### 2026-10-01T13:31:29Z
 
 *Joel Webber*
 
-Taken after all: it fell out of canon-4c6e in about ten lines. Asking::Copy already carried an Option<ItemRef>, so an empty playlist is the None case -- same prompt, same PlaylistCreate, same reload, just no items. N on the Playlists tab opens it (n is next-track, globally). Shaved late and honestly: the code was written while finishing the lane, before the shave.
+Taken after all: it fell out of [canon-4c6e](/canon/yaks/4c/canon-4c6e.md) in about ten lines. Asking::Copy already carried an Option<ItemRef>, so an empty playlist is the None case -- same prompt, same PlaylistCreate, same reload, just no items. N on the Playlists tab opens it (n is next-track, globally). Shaved late and honestly: the code was written while finishing the lane, before the shave.
 
 #### 2026-10-01T13:32:22Z
 
@@ -33,16 +33,16 @@ Before: `pl` lists 21 playlists -- and the real library is exactly the mess thes
   key 3, key N      prompt reads   new playlist: _
   type zz probe                    new playlist: zz probe_
   key Enter         Playlists (22), "zz probe  0 tracks" at the TOP of the listing, notice
-                    made "zz probe"              <- canon-581d + canon-28ff, no tab re-entry
-  key R             rename to: zz probe          <- canon-4c6e, pre-filled (canon-2175)
+                    made "zz probe"              <- [canon-581d](/canon/yaks/58/canon-581d.md) + [canon-28ff](/canon/yaks/28/canon-28ff.md), no tab re-entry
+  key R             rename to: zz probe          <- [canon-4c6e](/canon/yaks/4c/canon-4c6e.md), pre-filled ([canon-2175](/canon/yaks/21/canon-2175.md))
   type -renamed, Enter
                     Playlists (22), row now "zz probe-renamed", notice
                     renamed "zz probe" to "zz probe-renamed"
-  key c             copy as: zz probe-renamed copy   <- canon-ef86: a LOCAL playlist prompts
+  key c             copy as: zz probe-renamed copy   <- [canon-ef86](/canon/yaks/ef/canon-ef86.md): a LOCAL playlist prompts
   key Enter         Playlists (23), both "zz probe-renamed copy" and "zz probe-renamed",
                     notice copied into "zz probe-renamed copy"
   key D             delete "zz probe-renamed copy" and its history? D again to confirm, esc to cancel
-  key Esc           delete cancelled; still Playlists (23), nothing gone   <- canon-5fe5
+  key Esc           delete cancelled; still Playlists (23), nothing gone   <- [canon-5fe5](/canon/yaks/5f/canon-5fe5.md)
   key D, key D      Playlists (22), the copy is gone, deleted "zz probe-renamed copy"
   key D, key D      Playlists (21), deleted "zz probe-renamed"
 

@@ -12,7 +12,7 @@ tags:
 verify: cargo test --workspace
 ---
 
-The play queue lives in the daemon, not any client — collapsing tideway's three separate 'now playing' notions into one shared truth. Holds an ordered list of TrackRefs + current index; exposes enqueue/next/prev/clear/move over the control API; auto-advances on EngineEvent::Ended. Carved out of canon-b46b, which lands transport + schema + push-stream first. Blocked on nothing structural, but most valuable once a real Source can resolve tracks to enqueue.
+The play queue lives in the daemon, not any client — collapsing tideway's three separate 'now playing' notions into one shared truth. Holds an ordered list of TrackRefs + current index; exposes enqueue/next/prev/clear/move over the control API; auto-advances on EngineEvent::Ended. Carved out of [canon-b46b](/canon/yaks/b4/canon-b46b.md), which lands transport + schema + push-stream first. Blocked on nothing structural, but most valuable once a real Source can resolve tracks to enqueue.
 
 #### 2026-09-22T19:42:35Z
 

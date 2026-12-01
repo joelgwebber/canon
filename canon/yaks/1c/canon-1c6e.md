@@ -37,7 +37,7 @@ Design: [One history](/doks/design/tui-player.md#one-history). One stack of loca
 - State header: add `hist=<back>/<fwd>` (counts) so headless scripts can see it.
 - `docs/tui.md`: the pane section and the Everywhere keys table.
 
-Out of scope: anything outside `crates/canon-tui` and `docs/tui.md`; the album-art work (another worker, canon-5a2c); persisting history; mouse.
+Out of scope: anything outside `crates/canon-tui` and `docs/tui.md`; the album-art work (another worker, [canon-5a2c](/canon/yaks/5a/canon-5a2c.md)); persisting history; mouse.
 
 ## Evidence
 

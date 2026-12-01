@@ -37,7 +37,7 @@ On-metal evidence, sink dlna:uuid:c353baec-970d-4bf3-bb75-5c7c60bc2afe, enqueue 
   (15..17, playing, 1, Backstabber) 0->27847  auto-advanced on DLNA
   (18, idle)                                 stop
   RelTime polled: 0:00:00, 0:00:01, 0:00:02 ... (whole seconds, two polls each). No warnings.
-Follow-ups: canon-3aea gapless (SetNextAVTransportURI), canon-2bb5 GENA eventing.
+Follow-ups: [canon-3aea](/canon/yaks/3a/canon-3aea.md) gapless (SetNextAVTransportURI), [canon-2bb5](/canon/yaks/2b/canon-2bb5.md) GENA eventing.
 
 #### 2026-09-23T16:56:00Z
 

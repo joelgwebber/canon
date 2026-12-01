@@ -19,7 +19,7 @@ Please start by diving into the details of the `yaks tui` implementation, and yo
 
 *Joel Webber*
 
-All phases shorn 2026-09-27: toque split out and published (canon-c398), now playing/queue/transport + headless mode (canon-1522), browsing (canon-7b77), outputs/services/settings (canon-8b0b), docs and frames (canon-f0c6). Joel has used phase 1 daily.
+All phases shorn 2026-09-27: toque split out and published ([canon-c398](/canon/yaks/c3/canon-c398.md)), now playing/queue/transport + headless mode ([canon-1522](/canon/yaks/15/canon-1522.md)), browsing ([canon-7b77](/canon/yaks/7b/canon-7b77.md)), outputs/services/settings ([canon-8b0b](/canon/yaks/8b/canon-8b0b.md)), docs and frames ([canon-f0c6](/canon/yaks/f0/canon-f0c6.md)). Joel has used phase 1 daily.
 
 #### 2026-09-27T19:44:50Z
 

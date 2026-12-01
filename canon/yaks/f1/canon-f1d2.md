@@ -31,7 +31,7 @@ Landed with toque `6a411f9` (its `keys` feature, extracted from yaks under toque
 - `App::handle_key`: Global first, then the tab's context, then `run_cmd`; the four `match`es are gone. Prompt and sign-in stay modal.
 - The `?` popup is generated (`toque::keys::help_groups` + `popup_lines`), folded into columns.
 - No key changes. canon's `VIM_ONLY` is `hjkl gG` (`d` stays: it removes, it's no half-page key).
-- Rule tests: no shared keys, every command bound and named, labels parse, both families, case tier (with four listed exceptions, two flagged for canon-2feb), no tab binds a global key. Plus an override/family test through `handle_key`.
+- Rule tests: no shared keys, every command bound and named, labels parse, both families, case tier (with four listed exceptions, two flagged for [canon-2feb](/canon/yaks/2f/canon-2feb.md)), no tab binds a global key. Plus an override/family test through `handle_key`.
 
 Evidence: green bar (fmt, clippy only the old firewall.rs warnings, all tests, build); a headless run against a test daemon on 7399 (Library: `j j ? Esc ] 1 j ?`) moved the cursor, switched the listing to albums and showed the generated popup per tab; doc frames regenerated, `tui-keys.svg` looked at.
 

@@ -11,7 +11,7 @@ tags:
 - tui
 ---
 
-Joel (on canon-1c6e's landing): consistent history across states. Switching Library's kind or the Playlists shelf with [ / ] is a jump, so o returns to the previous listing with its cursor.
+Joel (on [canon-1c6e](/canon/yaks/1c/canon-1c6e.md)'s landing): consistent history across states. Switching Library's kind or the Playlists shelf with [ / ] is a jump, so o returns to the previous listing with its cursor.
 
 #### 2026-11-21T18:18:04Z
 

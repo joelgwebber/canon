@@ -48,7 +48,7 @@ spotify app demo-client-id: `connect spotify.web` to sign in
 Open this URL in a browser and log in:
   https://accounts.spotify.com/authorize?response_type=code&client_id=demo-client-id&scope=user-library-read%20...&redirect_uri=http%3A%2F%2F127.0.0.1%3A8898%2Fspotify%2Fcallback&code_challenge_method=S256&code_challenge=...&state=...
 { "spotify": { "client_id": "demo-client-id" } }
-State dir afterwards: library.sqlite, settings.json, spotify.web.pending.json. So: both services listed; the no-id error is actionable; import through the generic path reports NotEntitled with the hint; setting the id live (no restart) makes connect produce an authorize URL for it. NOT verified: a real Spotify login, /me, import against real data (needs the user's developer app; first live session should dump /me, /me/tracks, /me/playlists per canon-8b07).
+State dir afterwards: library.sqlite, settings.json, spotify.web.pending.json. So: both services listed; the no-id error is actionable; import through the generic path reports NotEntitled with the hint; setting the id live (no restart) makes connect produce an authorize URL for it. NOT verified: a real Spotify login, /me, import against real data (needs the user's developer app; first live session should dump /me, /me/tracks, /me/playlists per [canon-8b07](/canon/yaks/8b/canon-8b07.md)).
 
 #### 2026-09-24T21:55:40Z
 

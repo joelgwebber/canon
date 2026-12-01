@@ -25,7 +25,7 @@ Built: Command::{EnqueueMany, PlayNext, Replace{tracks,start}, Jump, Remove, Mov
 
 *Joel Webber*
 
-On metal 2026-09-23, local output: play 55391795 55391796; add 33348478; playnext 520285418 -> [Brain Damage, Backstabber, Eclipse, Army of Me]; mv 4 2 -> [BD, Army, Backstabber, Eclipse]; rm 3 -> [BD, Army, Eclipse]; seek 3:30, (Army prepared at ~3:35), playnext 55391796 at ~3:39 -> [BD, Eclipse, Army, Eclipse]; BD played to 3:37+ then "playing 0:00/2:07 Eclipse [2/4]" with no loading between: the stale preparation was cancelled and Eclipse re-prepared and joined gaplessly. jump 3 -> Army; repeat one shown in status. The Tunes flow-mode run could not happen: LAN discovery went dark (canon-0109); that path is covered by a_superseded_flow_join_restarts_onto_the_real_successor and owed on metal.
+On metal 2026-09-23, local output: play 55391795 55391796; add 33348478; playnext 520285418 -> [Brain Damage, Backstabber, Eclipse, Army of Me]; mv 4 2 -> [BD, Army, Backstabber, Eclipse]; rm 3 -> [BD, Army, Eclipse]; seek 3:30, (Army prepared at ~3:35), playnext 55391796 at ~3:39 -> [BD, Eclipse, Army, Eclipse]; BD played to 3:37+ then "playing 0:00/2:07 Eclipse [2/4]" with no loading between: the stale preparation was cancelled and Eclipse re-prepared and joined gaplessly. jump 3 -> Army; repeat one shown in status. The Tunes flow-mode run could not happen: LAN discovery went dark ([canon-0109](/canon/yaks/01/canon-0109.md)); that path is covered by a_superseded_flow_join_restarts_onto_the_real_successor and owed on metal.
 
 #### 2026-09-23T21:50:10Z
 

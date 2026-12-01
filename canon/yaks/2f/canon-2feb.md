@@ -30,9 +30,9 @@ Claim (herd-player, done in the main thread). Design decisions 2 and 3, and the 
 ## Keys
 
 - `<` `>` previous / next track. `n` and `p` move off transport.
-- `n` `N` next / previous match of the last find. `/` in Library or Playlists is "find in this list": it moves the cursor to the first row whose title or credit contains the text, and `n`/`N` step through the matches. In Search, `/` is a new query, as today. That keeps the design's "`/` filter this list" small: a find, not a filter. A filter would be a new list state, and canon-2b45 is rethinking search vs filters, so the filter waits for that.
+- `n` `N` next / previous match of the last find. `/` in Library or Playlists is "find in this list": it moves the cursor to the first row whose title or credit contains the text, and `n`/`N` step through the matches. In Search, `/` is a new query, as today. That keeps the design's "`/` filter this list" small: a find, not a filter. A filter would be a new list state, and [canon-2b45](/canon/yaks/2b/canon-2b45.md) is rethinking search vs filters, so the filter waits for that.
 - `.` in any view jumps to Now playing: the queue's cursor goes to the playing entry, and the pane goes back to Now playing.
-- Exceptions: `d`/`x` (remove from a playlist) stays lowercase as in the queue, since one key, one intent beats the tier rule here. `f` in the outputs picker stays too: modal, and it changes how a speaker is driven, not saved data. The exception notes stop pointing at canon-2feb.
+- Exceptions: `d`/`x` (remove from a playlist) stays lowercase as in the queue, since one key, one intent beats the tier rule here. `f` in the outputs picker stays too: modal, and it changes how a speaker is driven, not saved data. The exception notes stop pointing at [canon-2feb](/canon/yaks/2f/canon-2feb.md).
 
 ## Mouse
 
@@ -71,7 +71,7 @@ Evidence:
 - Live headless against a test daemon on 7399 with `click 18 0` (Library tab), `dclick 10 6` (an album into the pane, keys there), `/ blue` (cursor to 'So Blue', 6), `.` (pane back to Now playing): ![find](canon-2feb/key-pass-find.svg) [log](canon-2feb/kp.log).
 - Green bar: fmt ok; clippy only the two old firewall.rs warnings; workspace tests ok.
 
-Decision: `/` finds rather than filters. A filter is a new list state, and canon-2b45 is reconsidering search vs filters; a find adds no state and survives whatever that decides. Rejected: a filtered list view now.
+Decision: `/` finds rather than filters. A filter is a new list state, and [canon-2b45](/canon/yaks/2b/canon-2b45.md) is reconsidering search vs filters; a find adds no state and survives whatever that decides. Rejected: a filtered list view now.
 
 Decision: `N` is find-previous, as vim and yaks. "New playlist" moved to `C` (create), beside `c` copy.
 

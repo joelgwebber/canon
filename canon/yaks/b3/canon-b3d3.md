@@ -13,7 +13,7 @@ tags:
 - tui
 ---
 
-[The third pass](/doks/design/tui-places.md), The pane follows the cursor and Every kind has a detail. A detail per kind (track, album, artist, playlist), fetched after a short settle and cached; Enter goes in, p plays; Now playing is the playing entry's detail. Gathers canon-cb6a.
+[The third pass](/doks/design/tui-places.md), The pane follows the cursor and Every kind has a detail. A detail per kind (track, album, artist, playlist), fetched after a short settle and cached; Enter goes in, p plays; Now playing is the playing entry's detail. Gathers [canon-cb6a](/canon/yaks/cb/canon-cb6a.md).
 
 #### 2026-11-27T02:10:50Z
 

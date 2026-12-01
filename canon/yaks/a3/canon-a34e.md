@@ -13,7 +13,7 @@ tags:
 - tui
 ---
 
-[The third pass](/doks/design/tui-places.md), Every kind has a detail. Names in a detail are links followed through history; something not stored is fetched and stored (not saved); each detail lists its services with copyable links. Gathers canon-5590.
+[The third pass](/doks/design/tui-places.md), Every kind has a detail. Names in a detail are links followed through history; something not stored is fetched and stored (not saved); each detail lists its services with copyable links. Gathers [canon-5590](/canon/yaks/55/canon-5590.md).
 
 #### 2026-11-27T03:04:57Z
 

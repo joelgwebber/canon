@@ -64,8 +64,8 @@ Landed; remote-player session run live by the agent.
 Live on real Tidal audio (`target/hw-1ad8.sh`): test server 7399 + `canon player --player den --headless --lan-port 7348` on the same box (local USB output):
 - The player took over (`a player connected to carry out playback player=den`), fetched with its signed token and played: after enqueue, seek +30, pause, play → `playing 0:47/3:54 Army of Me`.
 - Killed the server mid-track: player logged `lost the server`, retried at 1s/2s/4s, reconnected to the restarted server and became the executor again.
-- Restarted server: `restored its queue: 26 tracks, at 1 player=den` (autoplay had topped it up), snapshot `idle [1/26]`, not playing. `play` → server log `streaming "Army of Me" … at 47.788s`, control showed `playing 0:51` 8s later: resumed where it was. This also covers canon-973d's resume-after-restart.
-- Not checked: a player on a different machine, and driving Tunes from the player (same firewall issue as canon-806d).
+- Restarted server: `restored its queue: 26 tracks, at 1 player=den` (autoplay had topped it up), snapshot `idle [1/26]`, not playing. `play` → server log `streaming "Army of Me" … at 47.788s`, control showed `playing 0:51` 8s later: resumed where it was. This also covers [canon-973d](/canon/yaks/97/canon-973d.md)'s resume-after-restart.
+- Not checked: a player on a different machine, and driving Tunes from the player (same firewall issue as [canon-806d](/canon/yaks/80/canon-806d.md)).
 
 #### 2026-10-18T04:18:48Z
 

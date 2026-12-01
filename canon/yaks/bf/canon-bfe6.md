@@ -177,4 +177,4 @@ moved: shaving -> shorn
 
 *herd-player*
 
-Landed (herd-player) on main with its sibling: canon 472ab46 (canon-9cc1), 7e39da2 (canon-bfe6, replayed onto main), and c009 fixup giving 9cc1's merge-test TrackView the new links field. Coordinator re-ran: fmt ok, clippy only the 2 old firewall.rs warnings, cargo test --workspace 31 suites ok, build ok; live on 7399: search army of me → 'tidal: 39 results', 'spotify: 39 results', one merged list; track #1 → Army of Me with tidal + spotify links (canon-1fb0/live1.log).
+Landed (herd-player) on main with its sibling: canon 472ab46 ([canon-9cc1](/canon/yaks/9c/canon-9cc1.md)), 7e39da2 ([canon-bfe6](/canon/yaks/bf/canon-bfe6.md), replayed onto main), and c009 fixup giving 9cc1's merge-test TrackView the new links field. Coordinator re-ran: fmt ok, clippy only the 2 old firewall.rs warnings, cargo test --workspace 31 suites ok, build ok; live on 7399: search army of me → 'tidal: 39 results', 'spotify: 39 results', one merged list; track #1 → Army of Me with tidal + spotify links (canon-1fb0/live1.log).

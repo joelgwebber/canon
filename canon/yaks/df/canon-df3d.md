@@ -19,7 +19,7 @@ The text comes from `choose_config` in `crates/canon-audio/src/engine.rs`: the o
 Two problems:
 
 - `choose_config` has no fallback: it accepts only f32 with the stream's own channel count, so a device that offers f32 mono, i16, or more than 2 channels is "unsupported" instead of being used (down/up-mix, convert).
-- A failure of the **device** skips the **track**, and so burns the whole queue in a few seconds, the same way the Tidal refusal did (canon-9770). A device that cannot be opened should stop the player with the reason (and let the client pick another output), not advance.
+- A failure of the **device** skips the **track**, and so burns the whole queue in a few seconds, the same way the Tidal refusal did ([canon-9770](/canon/yaks/97/canon-9770.md)). A device that cannot be opened should stop the player with the reason (and let the client pick another output), not advance.
 
 Also unknown: which device the Mac player had. Its log (`~/Library/Application Support/canon/logs/canon.log`) names it at session start if `canon_audio=debug` was on.
 
@@ -31,7 +31,7 @@ The device, answered (2026-11-12): Joel's **Px8** Bluetooth headphones, in hands
 
 It happened twice: 19:18–19:20Z, and again from 19:26Z after `canon player` was restarted at 19:24:59Z. It skipped "Contrapasso", "Your Ghost Again", "Scars", "Part III", "The Frayed Ends of Sanity" and on.
 
-The first bullet (a mono device) is canon-154e's fix, which now covers mono devices as well as mono tracks. This yak is the second bullet: a failure of the output must not count against tracks.
+The first bullet (a mono device) is [canon-154e](/canon/yaks/15/canon-154e.md)'s fix, which now covers mono devices as well as mono tracks. This yak is the second bullet: a failure of the output must not count against tracks.
 
 - The rule: a `PlayError` about the device (`NoDevice`, `UnsupportedFormat`, a device that won't open) is an output failure. It should reach the player as one, like `SinkFailed`, not as `EngineEvent::Failed` for the track.
-- Per Joel's answer on canon-940b, a lost output pauses at the listener's place rather than playing on. The same fits here: stop or pause with the reason in `sink_lost`/`error`, so the client can pick another output and play resumes there.
+- Per Joel's answer on [canon-940b](/canon/yaks/94/canon-940b.md), a lost output pauses at the listener's place rather than playing on. The same fits here: stop or pause with the reason in `sink_lost`/`error`, so the client can pick another output and play resumes there.

@@ -12,7 +12,7 @@ tags:
 verify: codesign -dr - target/release/canon 2>&1 | grep -q "certificate leaf"
 ---
 
-Ad-hoc signed builds are identified by cdhash, which changes every build, so the macOS Application Firewall's allow rule silently stops matching (canon-041e). Joel chose (2026-09-27): a self-signed 'canon dev' code-signing certificate in the login keychain, plus a linker wrapper in .cargo/config.toml that codesigns every linked macOS binary with it, giving a designated requirement (identifier + certificate) that is stable across rebuilds. One re-allow afterwards.
+Ad-hoc signed builds are identified by cdhash, which changes every build, so the macOS Application Firewall's allow rule silently stops matching ([canon-041e](/canon/yaks/04/canon-041e.md)). Joel chose (2026-09-27): a self-signed 'canon dev' code-signing certificate in the login keychain, plus a linker wrapper in .cargo/config.toml that codesigns every linked macOS binary with it, giving a designated requirement (identifier + certificate) that is stable across rebuilds. One re-allow afterwards.
 
 #### 2026-09-27T18:36:49Z
 

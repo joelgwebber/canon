@@ -37,7 +37,7 @@ Built crates/canon-librespot (librespot 0.8.0: core, audio, metadata, oauth): Sp
 
 *Joel Webber*
 
-Live 2026-09-25 on Joel Premium account: first run opened the browser, no approval page needed, "Authenticated as joelgwebber", Country US, credentials cached. Track 3z8h0TU7ReDPLIbEnYhWZb first failed "no playable file (offered: [])"; with the alternatives fallback: "spotify: Bohemian Rhapsody as OGG_VORBIS_320", "opened ... as Vorbis in 0.4s", "output at 44100 Hz", played 20 s through canon engine, "stopping after 20s." Second run restored from cache (no browser), offered [AAC_24, OGG_VORBIS_160, OGG_VORBIS_320, OGG_VORBIS_96]: no FLAC for this client. No audio-key refusal seen. Wiring into the daemon, a streaming preference (Tidal first), key-refusal degrade and seeking are filed as canon-c6ac.
+Live 2026-09-25 on Joel Premium account: first run opened the browser, no approval page needed, "Authenticated as joelgwebber", Country US, credentials cached. Track 3z8h0TU7ReDPLIbEnYhWZb first failed "no playable file (offered: [])"; with the alternatives fallback: "spotify: Bohemian Rhapsody as OGG_VORBIS_320", "opened ... as Vorbis in 0.4s", "output at 44100 Hz", played 20 s through canon engine, "stopping after 20s." Second run restored from cache (no browser), offered [AAC_24, OGG_VORBIS_160, OGG_VORBIS_320, OGG_VORBIS_96]: no FLAC for this client. No audio-key refusal seen. Wiring into the daemon, a streaming preference (Tidal first), key-refusal degrade and seeking are filed as [canon-c6ac](/canon/yaks/c6/canon-c6ac.md).
 
 #### 2026-09-25T22:54:41Z
 

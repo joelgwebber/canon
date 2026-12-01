@@ -20,7 +20,7 @@ Known bug found during the playlist design review: a re-import of favorites re-s
 
 *Joel Webber*
 
-Claimed for parallel lane canon-ae6e (worktree wt/canon-ae6e). Scope: schema.rs (new migration: a table recording which entities have ever been imported as a favorite from a service, independent of the live saved table), store.rs (write to it on favorite ingest, consult it to skip resaving), lib.rs Library::import ~L446-472 (favorites loop only -- do not touch the removed playlist code). Evidence: the verify command above. Coordinator resolves any textual conflict in schema.rs against sibling lane 120d at merge (both append a migration).
+Claimed for parallel lane [canon-ae6e](/canon/yaks/ae/canon-ae6e.md) (worktree wt/canon-ae6e). Scope: schema.rs (new migration: a table recording which entities have ever been imported as a favorite from a service, independent of the live saved table), store.rs (write to it on favorite ingest, consult it to skip resaving), lib.rs Library::import ~L446-472 (favorites loop only -- do not touch the removed playlist code). Evidence: the verify command above. Coordinator resolves any textual conflict in schema.rs against sibling lane 120d at merge (both append a migration).
 
 #### 2026-10-01T01:46:18Z
 

@@ -25,7 +25,7 @@ Designed in [the third pass](/doks/design/tui-places.md) with Joel, 2026-11-21; 
 
 *herd-player*
 
-Built by step 6 (canon-0022, 1f9b352): u undoes the last change to one of canon's playlists by restoring the version before it (renames by renaming back). Evidence on canon-0022.
+Built by step 6 ([canon-0022](/canon/yaks/00/canon-0022.md), 1f9b352): u undoes the last change to one of canon's playlists by restoring the version before it (renames by renaming back). Evidence on [canon-0022](/canon/yaks/00/canon-0022.md).
 
 #### 2026-11-27T01:40:43Z
 

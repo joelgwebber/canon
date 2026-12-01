@@ -10,4 +10,4 @@ tags:
 - library
 ---
 
-The MusicBrainz identifier reports albums sharing a release MBID (the same edition imported from Tidal and from Spotify: several in Joel's library on the first pass, logged as 'albums X and Y are one release'). Merging needs tracklists reconciled (slots, discs), saved status, credits, and an alias like tracks' (merged table). Tracks are merged already (canon-35a0).
+The MusicBrainz identifier reports albums sharing a release MBID (the same edition imported from Tidal and from Spotify: several in Joel's library on the first pass, logged as 'albums X and Y are one release'). Merging needs tracklists reconciled (slots, discs), saved status, credits, and an alias like tracks' (merged table). Tracks are merged already ([canon-35a0](/canon/yaks/35/canon-35a0.md)).

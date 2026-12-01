@@ -44,7 +44,7 @@ Where canon leaves real cost, ranked:
 3. A 192 kHz track would go to Cast above its 96 kHz limit (the tap keeps the source rate).
 4. Spotify tops out at Vorbis 320 via librespot, no legal route to lossless.
 
-Conclusion: FLAC everywhere stands; no change needed before the first native player beyond (1), and making sure native serving doesn't inherit FLAC_BITS (canon-040e serves native depth: confirmed). Android needs the software FLAC extension for hi-res. Ogg passthrough to save cell bandwidth is real but small next to (1); left as an idea, not filed.
+Conclusion: FLAC everywhere stands; no change needed before the first native player beyond (1), and making sure native serving doesn't inherit FLAC_BITS ([canon-040e](/canon/yaks/04/canon-040e.md) serves native depth: confirmed). Android needs the software FLAC extension for hi-res. Ogg passthrough to save cell bandwidth is real but small next to (1); left as an idea, not filed.
 
 #### 2026-10-17T20:56:29Z
 

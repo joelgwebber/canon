@@ -54,7 +54,7 @@ Decision: transport rules in the actor. Seek/restart: Effect::Start drops `local
 
 *worker-5ce4*
 
-Decision: FrameClock moved out of canon-core into canon-audio (crate-private `canon-audio/src/clock.rs`), minus `epoch`/`seek`/`mark_device_change`, which only the actor used. `AudioPlayer::start` lost its clock argument; `PlayerHandle::clock()` is gone. The network path no longer advances any clock (nothing read frames-fed as position there). In the daemon only the two `AudioPlayer::start` call sites changed (controller.rs one line, spotify-play one line), so canon-806d's merge stays easy. Rejected: keeping FrameClock public in canon-core "for the engine" (it would invite a reader across the seam again).
+Decision: FrameClock moved out of canon-core into canon-audio (crate-private `canon-audio/src/clock.rs`), minus `epoch`/`seek`/`mark_device_change`, which only the actor used. `AudioPlayer::start` lost its clock argument; `PlayerHandle::clock()` is gone. The network path no longer advances any clock (nothing read frames-fed as position there). In the daemon only the two `AudioPlayer::start` call sites changed (controller.rs one line, spotify-play one line), so [canon-806d](/canon/yaks/80/canon-806d.md)'s merge stays easy. Rejected: keeping FrameClock public in canon-core "for the engine" (it would invite a reader across the seam again).
 
 #### 2026-10-17T22:01:07Z
 
@@ -105,7 +105,7 @@ asked: needs human
 
 Blocked on the shared state dir (schema migration 10 in this tree; not on Joel's checkout). Code is committed with the yak still shaving. Hardware checks that REMAIN before shearing, all on a test daemon (--bind 127.0.0.1:7397 --lan-port 7349, stopped with `pgrep -f 'bind 127.0.0.1:739[7]' | xargs kill`) once the shared state dir is safe:
 1. Local output via the daemon with real Tidal tracks: `printf 'enqueue 33348478\nenqueue 520285418\nsleep 20\nseek +30\nsleep 10\npause\nsleep 3\nplay\nsleep 10\nseek -20\nsleep 10\nquit\n' | canon control --connect 127.0.0.1:7397` with RUST_LOG=canon_core::player=trace; check positions track wall time across seek/pause/resume and `seq` doesn't bump on refreshes. Also a gapless crossing on Tidal (seek near the end of 33348478 with 520285418 queued).
-2. Tunes (sink Tunes, and Tunes@dlna): the same script. The renderer path is not meant to have changed (RendererClock untouched; the network feed loop just stopped advancing an unread clock), but the brief requires it, and canon-806d will move the controller anyway.
+2. Tunes (sink Tunes, and Tunes@dlna): the same script. The renderer path is not meant to have changed (RendererClock untouched; the network feed loop just stopped advancing an unread clock), but the brief requires it, and [canon-806d](/canon/yaks/80/canon-806d.md) will move the controller anyway.
 3. Sink switch Tunes -> local and back mid-track (local clock replaced/dropped on each restart; no stale LocalPosition moving a renderer position).
 4. canon tui --headless against the test daemon: progress bar holds during a stall (rate 0) rather than running on.
 Already done on real local hardware without a daemon: see the Evidence notes (play-file: seek/pause/resume/reopen/gapless; mean drift 1.9ms; recovery test passes).
@@ -122,7 +122,7 @@ Landed; local-output checks run live by the agent.
 
 Live through the daemon on real Tidal audio (Joel's state dir, test daemon 7399, `target/hw-local.sh`, local USB output at 15%):
 - 0:00→0:11 one second per second; `seek +30` reloaded and resumed at 0:39–0:41; `pause` held 0:45 for 3s; `play` resumed at 0:45 and ran on (0:47, 0:48…); `seek 3:48` landed 3:47; the gapless crossing went 3:53 → `0:00/4:07 Backstabber [2/27]` with no loading state between.
-- On Tunes: not checked — Joel's ufw admits only 7346, so a test daemon's stream on 7347 is dropped (Cast: "never fetched a stream"). The renderer position path is unchanged by this yak (RendererClock untouched); the outstanding Tunes run is carried by canon-806d's ask.
+- On Tunes: not checked — Joel's ufw admits only 7346, so a test daemon's stream on 7347 is dropped (Cast: "never fetched a stream"). The renderer position path is unchanged by this yak (RendererClock untouched); the outstanding Tunes run is carried by [canon-806d](/canon/yaks/80/canon-806d.md)'s ask.
 
 #### 2026-10-18T04:18:48Z
 

@@ -29,7 +29,7 @@ verify: `cargo test --workspace` -> PASS (exit 0)
 *Joel Webber*
 
 FIXED + CONFIRMED ON METAL (user grabbed Tunes with Spotify Connect while canon was casting to it).
-FIX: keyed detection on whether our bytes are actually being CONSUMED, not on what the control protocol claims. StreamBroadcaster::consumers() (broadcast receiver_count) is protocol-agnostic ground truth; the controller runs a stream watchdog per cast session that fails back to local after CONSUMER_GRACE (10s) with zero consumers, resetting the timer if a consumer returns (a brief drop is also how a renderer RECONNECTS, which header replay is built to serve). Chose this over receiver-volume/active-input or device-specific APIs because it works for any renderer and any competing protocol — it will cover DLNA (canon-685a) unchanged.
+FIX: keyed detection on whether our bytes are actually being CONSUMED, not on what the control protocol claims. StreamBroadcaster::consumers() (broadcast receiver_count) is protocol-agnostic ground truth; the controller runs a stream watchdog per cast session that fails back to local after CONSUMER_GRACE (10s) with zero consumers, resetting the timer if a consumer returns (a brief drop is also how a renderer RECONNECTS, which header replay is built to serve). Chose this over receiver-volume/active-input or device-specific APIs because it works for any renderer and any competing protocol — it will cover DLNA ([canon-685a](/canon/yaks/68/canon-685a.md)) unchanged.
 EVIDENCE (live, KEF 'Tunes'):
   t+  0s state=playing sink=CAST  pos=0
   t+ 71s state=loading sink=local pos=0

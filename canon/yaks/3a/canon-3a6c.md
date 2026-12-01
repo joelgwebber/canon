@@ -13,7 +13,7 @@ tags:
 verify: cargo build -p canon-daemon && cargo test -p canon-daemon
 ---
 
-Found on metal while verifying canon-ba9d. The watchdog counts 'no consumers' whenever the newest stream isn't drained, including when nothing is loaded at all: a speaker selected with an empty queue, after stop, or after a track that failed to open. 20s later (10s startup grace + 10s absence) it logs 'renderer stopped consuming our stream' and fails back to local. Absence only means a takeover while a load is in flight (NetworkSession.current is Some); with nothing loaded the renderer has nothing to pull.
+Found on metal while verifying [canon-ba9d](/canon/yaks/ba/canon-ba9d.md). The watchdog counts 'no consumers' whenever the newest stream isn't drained, including when nothing is loaded at all: a speaker selected with an empty queue, after stop, or after a track that failed to open. 20s later (10s startup grace + 10s absence) it logs 'renderer stopped consuming our stream' and fails back to local. Absence only means a takeover while a load is in flight (NetworkSession.current is Some); with nothing loaded the renderer has nothing to pull.
 
 #### 2026-09-23T20:57:35Z
 

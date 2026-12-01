@@ -31,4 +31,4 @@ moved: shaving -> shorn
 
 *herd-player*
 
-Evidence is on its three children, each shorn with its own: canon-2797 (the pane), canon-5cb7 (outputs picker, settings view), canon-e536 (pane subjects). Landed as canon 42759e7, f79d85c, 7b7ff8c.
+Evidence is on its three children, each shorn with its own: [canon-2797](/canon/yaks/27/canon-2797.md) (the pane), [canon-5cb7](/canon/yaks/5c/canon-5cb7.md) (outputs picker, settings view), [canon-e536](/canon/yaks/e5/canon-e536.md) (pane subjects). Landed as canon 42759e7, f79d85c, 7b7ff8c.

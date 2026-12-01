@@ -31,7 +31,7 @@ Shorn. Landed crates/canon-sink/src/discovery.rs (built by a subagent, reviewed 
 - Multicast egress pinned per NIC via socket2 IP_MULTICAST_IF + per-NIC IP_ADD_MEMBERSHIP anchors; mdns-sd daemon enabled on the chosen ifaces only.
 - Removal driven by liveness/TTL expiry, not solely a discovery-remove notice.
 - Wake-safe resync()/rebuild(): disable-all + re-enable ifaces (re-burst) and drop+rebuild the anchors (fresh membership). Sleep/wake watchdog trigger sketched in comments for the on-metal pass; the mechanism it drives is fully built.
-- mdns-sd confined behind CastSource so cache/debounce/filter are testable with no daemon; DLNA/SSDP (canon-685a) plugs in as a second source feeding the same DeviceCache. Clean Drop shuts the daemon + bridge, no leaked thread.
+- mdns-sd confined behind CastSource so cache/debounce/filter are testable with no daemon; DLNA/SSDP ([canon-685a](/canon/yaks/68/canon-685a.md)) plugs in as a second source feeding the same DeviceCache. Clean Drop shuts the daemon + bridge, no leaked thread.
 Note: socket2 'all' feature not enabled, so anchors use SO_REUSEADDR on an ephemeral port (not 5353) — no contention with mdns-sd's sockets; enable 'all' later only if per-NIC anchors need to also listen on 5353.
 Evidence: cargo test -p canon-sink (6 discovery tests: interface-exclusion table, add/remove/dedupe/TTL-expiry snapshot, identical-readd-no-churn, burst coalescing, remove-unknown no-op); workspace fmt clean, clippy 0 warnings, all tests green.
 
@@ -57,7 +57,7 @@ verify: `cargo test -p canon-sink` -> PASS (exit 0)
 
 *Joel Webber*
 
-ON-METAL VALIDATION PASSED (after granting macOS Local Network permission to the host process): 'canon devices' found all 4 LAN renderers with friendly names — Basement speaker 192.168.0.30, Kitchen 192.168.0.7, Library display 192.168.0.82, Tunes (KEF LS50 Wireless II) 192.168.0.205, all :8009. Confirms end-to-end: usable_interfaces chose ONLY en0 out of ~25 host interfaces (excluding 6 utun tunnels, awdl0, llw0, bridge0, anpi*, lo0), per-NIC pinning + group join work, fn= TXT -> friendly name, and the debounced cache publishes a stable sorted snapshot. The earlier empty result was purely the macOS privacy block (canon-bb20).
+ON-METAL VALIDATION PASSED (after granting macOS Local Network permission to the host process): 'canon devices' found all 4 LAN renderers with friendly names — Basement speaker 192.168.0.30, Kitchen 192.168.0.7, Library display 192.168.0.82, Tunes (KEF LS50 Wireless II) 192.168.0.205, all :8009. Confirms end-to-end: usable_interfaces chose ONLY en0 out of ~25 host interfaces (excluding 6 utun tunnels, awdl0, llw0, bridge0, anpi*, lo0), per-NIC pinning + group join work, fn= TXT -> friendly name, and the debounced cache publishes a stable sorted snapshot. The earlier empty result was purely the macOS privacy block ([canon-bb20](/canon/yaks/bb/canon-bb20.md)).
 
 #### 2026-09-23T02:24:47Z
 

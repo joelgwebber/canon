@@ -13,7 +13,7 @@ tags:
 verify: cargo test -p canon-sink --lib renderer
 ---
 
-From canon-ba30 (F). SinkId is the mDNS service name, so a speaker that speaks Cast and DLNA (Tunes) will appear with two unrelated ids once canon-685a lands. Introduce a device identity (UPnP UDN / Cast id / IP as fallback) that groups endpoints, and decide how list_sinks presents it. Proposed: one entry per physical device with a preferred protocol, plus the available protocols listed so an A/B remains possible (for example sink Tunes@dlna). This answers the list_sinks question recorded on canon-685a.
+From [canon-ba30](/canon/yaks/ba/canon-ba30.md) (F). SinkId is the mDNS service name, so a speaker that speaks Cast and DLNA (Tunes) will appear with two unrelated ids once [canon-685a](/canon/yaks/68/canon-685a.md) lands. Introduce a device identity (UPnP UDN / Cast id / IP as fallback) that groups endpoints, and decide how list_sinks presents it. Proposed: one entry per physical device with a preferred protocol, plus the available protocols listed so an A/B remains possible (for example sink Tunes@dlna). This answers the list_sinks question recorded on [canon-685a](/canon/yaks/68/canon-685a.md).
 
 #### 2026-09-23T16:55:56Z
 

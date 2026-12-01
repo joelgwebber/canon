@@ -13,7 +13,7 @@ tags:
 verify: cargo test -p canon-core play_with_nothing_in_play
 ---
 
-Found on metal (canon-3a6c run): stop, then play -> ack, no transition. player.rs Command::Play returns Transition::No unless Paused. After stop the queue and index survive (queue len 1, index 0), so Play from Idle with a non-empty queue should Start the current entry at 0 (and from Idle at the end of the queue, arguably restart the last entry or no-op). Every remote client's play button hits this.
+Found on metal ([canon-3a6c](/canon/yaks/3a/canon-3a6c.md) run): stop, then play -> ack, no transition. player.rs Command::Play returns Transition::No unless Paused. After stop the queue and index survive (queue len 1, index 0), so Play from Idle with a non-empty queue should Start the current entry at 0 (and from Idle at the end of the queue, arguably restart the last entry or no-op). Every remote client's play button hits this.
 
 #### 2026-09-23T21:40:35Z
 

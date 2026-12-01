@@ -20,7 +20,7 @@ A version is recorded whenever a local playlist's track list changes (add/remove
 
 *Joel Webber*
 
-Claimed for parallel lane canon-120d (worktree wt/canon-120d). Scope: schema.rs (new migration + playlist_versions table), store.rs (hook create_playlist/edit_playlist to record a version; new list/restore version methods), lib.rs (new Library::playlist_versions/restore_playlist_version near playlist_move ~L591-606), canon-api protocol.rs + server.rs (new ops), canon-daemon control.rs (pl versions/pl restore, see playlist_command). Evidence: the verify command above, judged by doctor --strict at shear. Coordinator resolves any textual conflict in schema.rs/protocol.rs against sibling lanes 5b2b/ae6e at merge -- that is expected, not a sign of a design clash.
+Claimed for parallel lane [canon-120d](/canon/yaks/12/canon-120d.md) (worktree wt/canon-120d). Scope: schema.rs (new migration + playlist_versions table), store.rs (hook create_playlist/edit_playlist to record a version; new list/restore version methods), lib.rs (new Library::playlist_versions/restore_playlist_version near playlist_move ~L591-606), canon-api protocol.rs + server.rs (new ops), canon-daemon control.rs (pl versions/pl restore, see playlist_command). Evidence: the verify command above, judged by doctor --strict at shear. Coordinator resolves any textual conflict in schema.rs/protocol.rs against sibling lanes 5b2b/ae6e at merge -- that is expected, not a sign of a design clash.
 
 #### 2026-10-01T01:50:55Z
 
@@ -35,7 +35,7 @@ Built it. Schema migration 8 adds playlist_versions (playlist, version, created_
 Live smoke over the control plane (own port 7399, real state dir, daemon stopped by that port afterwards). printf of pl new / pl add 33348478 520285418 / pl rm 2 / pl versions / pl restore / pl delete:
 
   no playlists
-  playlist: canon-120d smoke (0 tracks)
+  playlist: [canon-120d](/canon/yaks/12/canon-120d.md) smoke (0 tracks)
     v3    1 track  0s ago  (current)
     v2    2 tracks  0s ago
     v1    0 tracks  0s ago

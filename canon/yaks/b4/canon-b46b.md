@@ -42,4 +42,4 @@ verify: `cargo test -p canon-api` -> PASS (exit 0)
 
 *Joel Webber*
 
-Shorn the core deliverable: transport choice (ws+json, your call) + wire schema (protocol.rs) + push stream, verified end-to-end with a real tungstenite client. Carved out: server-owned queue -> canon-23f5. Deferred (additive to the same schema, gated on crates that don't exist yet): library browse/search (canon-4185) and settings (canon-f04a) ops; device-pick already works via select_sink. No playback/auth logic lives in a client.
+Shorn the core deliverable: transport choice (ws+json, your call) + wire schema (protocol.rs) + push stream, verified end-to-end with a real tungstenite client. Carved out: server-owned queue -> [canon-23f5](/canon/yaks/23/canon-23f5.md). Deferred (additive to the same schema, gated on crates that don't exist yet): library browse/search ([canon-4185](/canon/yaks/41/canon-4185.md)) and settings ([canon-f04a](/canon/yaks/f0/canon-f04a.md)) ops; device-pick already works via select_sink. No playback/auth logic lives in a client.

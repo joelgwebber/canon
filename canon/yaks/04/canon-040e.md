@@ -72,13 +72,13 @@ Decision: streaming mechanics. Opening is awaited before headers go out (the sta
 
 *worker-040e*
 
-Decision: quality. The endpoint opens sources at `Quality::HiRes` (main.rs), not the `Lossless` the controller uses, because the brief says native depth and rate and sources clamp to what the account can give. Rejected: Lossless (would cap Tidal at 16/44.1, defeating hi-res). Not verified against Tidal (no credentials): that a hi-res Tidal stream decodes through this path is assumed from the fMP4/FLAC spike (canon-c4c3) and the 24-bit/96k round trip test.
+Decision: quality. The endpoint opens sources at `Quality::HiRes` (main.rs), not the `Lossless` the controller uses, because the brief says native depth and rate and sources clamp to what the account can give. Rejected: Lossless (would cap Tidal at 16/44.1, defeating hi-res). Not verified against Tidal (no credentials): that a hi-res Tidal stream decodes through this path is assumed from the fMP4/FLAC spike ([canon-c4c3](/canon/yaks/c4/canon-c4c3.md)) and the 24-bit/96k round trip test.
 
 #### 2026-10-17T20:51:36Z
 
 *worker-040e*
 
-Decision: auth seam is one function, `authorize(state, track, token: Option<&str>) -> Result<(), StatusCode>` in canon-api/src/audio.rs, called first in the handler; the request's `?token=` is parsed into it. It passes everything today. canon-65d2 replaces its body. Rejected: a trait object on AppState (more surface than the single call needs, and conflicts with the auth module landing separately).
+Decision: auth seam is one function, `authorize(state, track, token: Option<&str>) -> Result<(), StatusCode>` in canon-api/src/audio.rs, called first in the handler; the request's `?token=` is parsed into it. It passes everything today. [canon-65d2](/canon/yaks/65/canon-65d2.md) replaces its body. Rejected: a trait object on AppState (more surface than the single call needs, and conflicts with the auth module landing separately).
 
 #### 2026-10-17T20:51:53Z
 
@@ -127,7 +127,7 @@ Remaining live check, left for Joel (needs credentials, or a local-file source t
 
 *worker-040e*
 
-Summary: server FLAC endpoint done and tested; yak left Shaving (not shorn) because the end-to-end live check with a real source needs credentials (asked above). Code: canon-api `audio.rs` (route, `AudioSource` trait, single `authorize` seam, `x-canon-start-ms`), canon-daemon `audio.rs` (`ServerAudio`, wired in main with Quality::HiRes), canon-audio `PcmStream`, canon-sink `FlacEncoder` (FlacTap now wraps it), docs/arch.md section 10. No Cargo.toml/Cargo.lock edits. Surprising: (1) FlacTap's f32->i32 scale is 2^(N-1)-1 while Symphonia widens by 2^(N-1), so the renderer path is up to 1 LSB off at peak; not touched. (2) daemon has no local-file Source, so a local file can't be played through `canon serve`. (3) a seek_to of 0 left plain MP4s unopenable (fixed in Decode::open). (4) `yaks doctor --strict` currently fails on canon-4185 (shorn, no note), not ours.
+Summary: server FLAC endpoint done and tested; yak left Shaving (not shorn) because the end-to-end live check with a real source needs credentials (asked above). Code: canon-api `audio.rs` (route, `AudioSource` trait, single `authorize` seam, `x-canon-start-ms`), canon-daemon `audio.rs` (`ServerAudio`, wired in main with Quality::HiRes), canon-audio `PcmStream`, canon-sink `FlacEncoder` (FlacTap now wraps it), docs/arch.md section 10. No Cargo.toml/Cargo.lock edits. Surprising: (1) FlacTap's f32->i32 scale is 2^(N-1)-1 while Symphonia widens by 2^(N-1), so the renderer path is up to 1 LSB off at peak; not touched. (2) daemon has no local-file Source, so a local file can't be played through `canon serve`. (3) a seek_to of 0 left plain MP4s unopenable (fixed in Decode::open). (4) `yaks doctor --strict` currently fails on [canon-4185](/canon/yaks/41/canon-4185.md) (shorn, no note), not ours.
 
 #### 2026-10-18T04:18:48Z
 
@@ -143,7 +143,7 @@ Live, on Joel's real state dir after landing (test daemon 127.0.0.1:7399 / lan 7
 - Tidal 33348478, `curl /audio/<id>?position_ms=60000` → `HTTP/1.1 200 OK`, `content-type: audio/flac`, `x-canon-start-ms: 59907` (the segment start, ≤ 60000). Server log: `streaming "Army of Me" from tidal:33348478 (flac 16/44.1 kHz) at 60s`.
 - `ffprobe` → `flac,44100,2,16`; `flac -t` → `ok` (MD5 unset, expected for a live stream); decoded 7692180 frames = 174.43s = 3:54 − 59.9s, i.e. the whole remainder of the track.
 - Spotify-only track (librespot path): 403 `spotify can't stream: sign in with the librespot login` — the server has no librespot login, so that path is untested live; it's covered by the seekable-source tests. Filed as a follow-up note rather than blocking.
-- Also exercised through canon-1ad8's session: a remote player fetched and played Army of Me from 47.788s.
+- Also exercised through [canon-1ad8](/canon/yaks/1a/canon-1ad8.md)'s session: a remote player fetched and played Army of Me from 47.788s.
 
 #### 2026-10-18T04:18:48Z
 

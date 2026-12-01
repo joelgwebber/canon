@@ -19,7 +19,7 @@ Found 2026-11-08 on a real `canon player` (macOS, driven by a j15r server over t
 
 That one thread owns all Cast I/O and is the only one that drains the command queue (see the module docs in `crates/canon-sink/src/cast.rs`), so once it blocks, play/pause/seek/load/sink changes all do nothing, and nothing is logged or reported to clients. A seek, skip or sink change cannot get through either: the command queue is only drained between reads. `rust_cast` has no read timeout and does not expose its socket.
 
-Fix direction: a read has to be bounded. Options, in the order to try: (1) a watchdog that notices a poll/heartbeat has not completed within a deadline and shuts down the socket (or otherwise forces the read to fail), so the existing "renderer connection dropped; reconnecting" path in the controller takes over; (2) own the TLS socket and set a read timeout, which means patching or replacing `rust_cast` (canon-bbc7). Either way, say so to clients (canon-60fa).
+Fix direction: a read has to be bounded. Options, in the order to try: (1) a watchdog that notices a poll/heartbeat has not completed within a deadline and shuts down the socket (or otherwise forces the read to fail), so the existing "renderer connection dropped; reconnecting" path in the controller takes over; (2) own the TLS socket and set a read timeout, which means patching or replacing `rust_cast` ([canon-bbc7](/canon/yaks/bb/canon-bbc7.md)). Either way, say so to clients ([canon-60fa](/canon/yaks/60/canon-60fa.md)).
 
 Reproduce with `scripts/netfault.c` against Tunes (`touch target/netfault/drop-8009` drops the next read on a connection to that port): the fault is the *receiver* going quiet, so the fake has to be on the read side.
 
@@ -49,7 +49,7 @@ Evidence from the Mac player's log (`~/Library/Application Support/canon/logs/ca
 
 *canon-j15r*
 
-Why the queue went idle in the first place is its own bug: canon-9770 (a Tidal 4005 at 15:15:01 made every remaining track get skipped, player `state=Error`, so nothing was loaded after track 6 and Tunes went Idle at 15:15:29).
+Why the queue went idle in the first place is its own bug: [canon-9770](/canon/yaks/97/canon-9770.md) (a Tidal 4005 at 15:15:01 made every remaining track get skipped, player `state=Error`, so nothing was loaded after track 6 and Tunes went Idle at 15:15:29).
 
 That gives a sharper hypothesis for the wedge than "the receiver goes quiet at random": the last poll the player completed was at 15:20:29.565, **exactly five minutes** after Tunes' `Idle (Finished)` at 15:15:29. Cast receivers shut down an idle app (the Default Media Receiver) after about five minutes. After that, `get_status` on the media channel asks a session that no longer exists, and `rust_cast` waits in `receive_find_map` for a reply that never comes (any CLOSE or RECEIVER_STATUS frame it gets meanwhile is just buffered).
 

@@ -31,7 +31,7 @@ Designed in [the third pass](/doks/design/tui-places.md) with Joel, 2026-11-21; 
 
 *herd-player*
 
-Built by step 4 (canon-a34e): names in a detail are followed by Enter (history, o back), something not stored is fetched and stored without saving, y copies each service's link. Evidence on canon-a34e.
+Built by step 4 ([canon-a34e](/canon/yaks/a3/canon-a34e.md)): names in a detail are followed by Enter (history, o back), something not stored is fetched and stored without saving, y copies each service's link. Evidence on [canon-a34e](/canon/yaks/a3/canon-a34e.md).
 
 #### 2026-11-27T03:20:17Z
 

@@ -21,7 +21,7 @@ Investigation, no implementation. Services split access by login method: Tidal d
 
 *Joel Webber*
 
-Investigation written up in docs/connections.md. Findings: capabilities attach to a login method + account, not a service, and must be verified by probing (Tidal moved its quality gate three times in a year; entitlements are fixed per token). Spotify dev-mode apps (Feb 2026: owner needs Premium, max 5 users, 6-month tokens) get saved tracks and own playlists with ISRC, but NOT public/editorial playlist contents or recommendations. librespot = Premium audio; its keymaster token reaches the Web API but is rate-limited. Connect receiver = inbound, a different kind of connection. Proposal: Capability / Connection / Connector (methods as data, LoginFlow DeviceCode|Browser) / capability routing with Error::NotEntitled / probe+degrade; the cross-service payoff rests on ISRC matching to a streaming connection (canon-880e). Step 1 alone fixes the token-overwrite bug.
+Investigation written up in docs/connections.md. Findings: capabilities attach to a login method + account, not a service, and must be verified by probing (Tidal moved its quality gate three times in a year; entitlements are fixed per token). Spotify dev-mode apps (Feb 2026: owner needs Premium, max 5 users, 6-month tokens) get saved tracks and own playlists with ISRC, but NOT public/editorial playlist contents or recommendations. librespot = Premium audio; its keymaster token reaches the Web API but is rate-limited. Connect receiver = inbound, a different kind of connection. Proposal: Capability / Connection / Connector (methods as data, LoginFlow DeviceCode|Browser) / capability routing with Error::NotEntitled / probe+degrade; the cross-service payoff rests on ISRC matching to a streaming connection ([canon-880e](/canon/yaks/88/canon-880e.md)). Step 1 alone fixes the token-overwrite bug.
 
 #### 2026-09-24T19:19:35Z
 
@@ -39,7 +39,7 @@ Answered in chat 2026-09-24 (transcribed): accept the Spotify gap (own library +
 
 *Joel Webber*
 
-Design agreed and recorded; implementation filed under canon-b3a5: canon-c739 (connections, Tidal), canon-8565 (probing), canon-b391 + canon-4054 (ISRC matching, under canon-880e), canon-8b07 + canon-6272 (Spotify Web API), canon-52fb (librespot spike).
+Design agreed and recorded; implementation filed under [canon-b3a5](/canon/yaks/b3/canon-b3a5.md): [canon-c739](/canon/yaks/c7/canon-c739.md) (connections, Tidal), [canon-8565](/canon/yaks/85/canon-8565.md) (probing), [canon-b391](/canon/yaks/b3/canon-b391.md) + [canon-4054](/canon/yaks/40/canon-4054.md) (ISRC matching, under [canon-880e](/canon/yaks/88/canon-880e.md)), [canon-8b07](/canon/yaks/8b/canon-8b07.md) + [canon-6272](/canon/yaks/62/canon-6272.md) (Spotify Web API), [canon-52fb](/canon/yaks/52/canon-52fb.md) (librespot spike).
 
 #### 2026-09-24T21:28:20Z
 

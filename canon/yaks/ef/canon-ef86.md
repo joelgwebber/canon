@@ -14,15 +14,15 @@ tags:
 verify: cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace && cargo build --workspace
 ---
 
-copy_list() (canon-e55d) names the new playlist after whatever it copied. That's right for a remote source -- 'Jazz practice' from Tidal should land as 'Jazz practice' -- but wrong for a local Item::Playlist: duplicating 'Road trip' silently makes a second playlist also called 'Road trip', which is the 'copying is really just duplicate' complaint in canon-5fe5.
+copy_list() ([canon-e55d](/canon/yaks/e5/canon-e55d.md)) names the new playlist after whatever it copied. That's right for a remote source -- 'Jazz practice' from Tidal should land as 'Jazz practice' -- but wrong for a local Item::Playlist: duplicating 'Road trip' silently makes a second playlist also called 'Road trip', which is the 'copying is really just duplicate' complaint in [canon-5fe5](/canon/yaks/5f/canon-5fe5.md).
 
-When the source of c is a local playlist specifically (not a remote one, not an album), prompt for a name (canon-4c6e) instead of defaulting to the same one; a remote source keeps today's behavior unchanged.
+When the source of c is a local playlist specifically (not a remote one, not an album), prompt for a name ([canon-4c6e](/canon/yaks/4c/canon-4c6e.md)) instead of defaulting to the same one; a remote source keeps today's behavior unchanged.
 
 #### 2026-10-01T13:15:51Z
 
 *Joel Webber*
 
-Claimed as one serial lane (worktree wt/canon-9c5d-tui), build order: canon-4c6e (text prompt) -> canon-28ff (refresh) -> canon-5fe5 (delete+confirm) -> canon-2175 (rename) -> canon-ef86 (duplicate naming). canon-581d (optional) left unshaved; take it only if it falls out cheaply. Evidence: the verify command above.
+Claimed as one serial lane (worktree wt/canon-9c5d-tui), build order: [canon-4c6e](/canon/yaks/4c/canon-4c6e.md) (text prompt) -> [canon-28ff](/canon/yaks/28/canon-28ff.md) (refresh) -> [canon-5fe5](/canon/yaks/5f/canon-5fe5.md) (delete+confirm) -> [canon-2175](/canon/yaks/21/canon-2175.md) (rename) -> [canon-ef86](/canon/yaks/ef/canon-ef86.md) (duplicate naming). [canon-581d](/canon/yaks/58/canon-581d.md) (optional) left unshaved; take it only if it falls out cheaply. Evidence: the verify command above.
 
 #### 2026-10-01T13:31:22Z
 
@@ -45,16 +45,16 @@ Before: `pl` lists 21 playlists -- and the real library is exactly the mess thes
   key 3, key N      prompt reads   new playlist: _
   type zz probe                    new playlist: zz probe_
   key Enter         Playlists (22), "zz probe  0 tracks" at the TOP of the listing, notice
-                    made "zz probe"              <- canon-581d + canon-28ff, no tab re-entry
-  key R             rename to: zz probe          <- canon-4c6e, pre-filled (canon-2175)
+                    made "zz probe"              <- [canon-581d](/canon/yaks/58/canon-581d.md) + [canon-28ff](/canon/yaks/28/canon-28ff.md), no tab re-entry
+  key R             rename to: zz probe          <- [canon-4c6e](/canon/yaks/4c/canon-4c6e.md), pre-filled ([canon-2175](/canon/yaks/21/canon-2175.md))
   type -renamed, Enter
                     Playlists (22), row now "zz probe-renamed", notice
                     renamed "zz probe" to "zz probe-renamed"
-  key c             copy as: zz probe-renamed copy   <- canon-ef86: a LOCAL playlist prompts
+  key c             copy as: zz probe-renamed copy   <- [canon-ef86](/canon/yaks/ef/canon-ef86.md): a LOCAL playlist prompts
   key Enter         Playlists (23), both "zz probe-renamed copy" and "zz probe-renamed",
                     notice copied into "zz probe-renamed copy"
   key D             delete "zz probe-renamed copy" and its history? D again to confirm, esc to cancel
-  key Esc           delete cancelled; still Playlists (23), nothing gone   <- canon-5fe5
+  key Esc           delete cancelled; still Playlists (23), nothing gone   <- [canon-5fe5](/canon/yaks/5f/canon-5fe5.md)
   key D, key D      Playlists (22), the copy is gone, deleted "zz probe-renamed copy"
   key D, key D      Playlists (21), deleted "zz probe-renamed"
 

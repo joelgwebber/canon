@@ -10,7 +10,7 @@ tags:
 - tidal
 ---
 
-Found 2026-11-08 while chasing canon-d24e. A queue of Tidal tracks played cleanly for 77 minutes on the j15r server; then one `playbackinfo` request got `401 subStatus 4005 "Asset is not ready for playback"` and canon decided Tidal had refused streaming for the whole login.
+Found 2026-11-08 while chasing [canon-d24e](/canon/yaks/d2/canon-d24e.md). A queue of Tidal tracks played cleanly for 77 minutes on the j15r server; then one `playbackinfo` request got `401 subStatus 4005 "Asset is not ready for playback"` and canon decided Tidal had refused streaming for the whole login.
 
 Server log (j15r, the only copy is the deleted-but-open `serve.log` of pid 309725, read via `/proc/309725/fd/1`):
 
@@ -24,7 +24,7 @@ Open questions:
 
 - Is it transient (retry works), a token that expired ~77 min in (no refresh seen in the log), or a gate that started refusing this client?
 - Does Tidal playback work now, from this same server, without a restart?
-- A skipped-everything queue ending in `Error` with no client-visible reason is itself a bug (canon-60fa).
+- A skipped-everything queue ending in `Error` with no client-visible reason is itself a bug ([canon-60fa](/canon/yaks/60/canon-60fa.md)).
 
 #### 2026-11-08T15:38:26Z
 

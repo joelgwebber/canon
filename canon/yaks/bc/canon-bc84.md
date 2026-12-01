@@ -18,20 +18,20 @@ v1 drives position from frames fed to the encoder, which leads actual Cast playb
 
 *Joel Webber*
 
-SEQUENCING DECISION (user instinct, endorsed): do this BEFORE canon-685a (DLNA). It is not a Cast detail — it is 'where does playback position come from when a NETWORK renderer is playing', which is shared infrastructure every network sink needs. Settle the authority once and DLNA inherits it; do DLNA first and we end up reconciling two half-baked position models. (User: pulling stream position from the wrong place was a source of unending pain in tideway — same class of bug.)
+SEQUENCING DECISION (user instinct, endorsed): do this BEFORE [canon-685a](/canon/yaks/68/canon-685a.md) (DLNA). It is not a Cast detail — it is 'where does playback position come from when a NETWORK renderer is playing', which is shared infrastructure every network sink needs. Settle the authority once and DLNA inherits it; do DLNA first and we end up reconciling two half-baked position models. (User: pulling stream position from the wrong place was a source of unending pain in tideway — same class of bug.)
 CURRENT STATE: on the network path the engine calls clock.advance(frames_fed), so position tracks what we have ENCODED AND SENT, which leads the audio the renderer is actually playing by its buffer depth (~1-3s). Worse, it is open-loop: nothing ever corrects drift.
 WHAT WE ALREADY HAVE: the Cast status poll returns StatusEntry.current_time (observed live, e.g. current_time: Some(76.34827)) every ~500ms. DLNA's equivalent is AVTransport GetPositionInfo/RelTime (plus GENA events). So both protocols can report authoritative position — the seam should take 'renderer-reported position' generically, not Cast-specific.
 DESIGN SHAPE TO SETTLE:
 - FrameClock is frames+epoch+sample_rate and is designed to be advanced by the RT callback. There is no RT callback on the network path, so it needs a wall-time advance mode (free-run between reports) plus correction from the renderer's reported position.
 - Do NOT hard-seek on every report: at 2/sec that would visibly jitter the position. Prefer a drift threshold (only correct when |reported - derived| exceeds e.g. 500ms) or slew, so normal playback is smooth and only real divergence snaps.
 - Watch the epoch contract: seek() bumps epoch (clients treat it as a discontinuity). A routine position correction is NOT a user-visible discontinuity, so it likely needs a distinct 'reconcile' path that does not bump epoch, or clients will see constant seeks.
-- Carry it as a new generic event (e.g. CastEvent::Position(ms) -> a controller-level 'renderer position' input) so canon-685a plugs into the same path.
+- Carry it as a new generic event (e.g. CastEvent::Position(ms) -> a controller-level 'renderer position' input) so [canon-685a](/canon/yaks/68/canon-685a.md) plugs into the same path.
 
 #### 2026-09-23T03:48:26Z
 
 *Joel Webber*
 
-DONE. Position on a network renderer is now the renderer's own report, extrapolated by wall time between reports and reconciled continuously. Shape: PositionDrive{Frames,Renderer} rides on EngineEvent::Loaded (settled per stream open, which is also per output, since switching outputs restarts the stream); RendererClock (canon-core/src/position.rs) is an anchor+stopwatch that only runs while Playing; EngineEvent::RendererPosition folds reports in. Deliberately generic, NOT Cast-shaped: canon-685a feeds AVTransport GetPositionInfo/RelTime into the same event.
+DONE. Position on a network renderer is now the renderer's own report, extrapolated by wall time between reports and reconciled continuously. Shape: PositionDrive{Frames,Renderer} rides on EngineEvent::Loaded (settled per stream open, which is also per output, since switching outputs restarts the stream); RendererClock (canon-core/src/position.rs) is an anchor+stopwatch that only runs while Playing; EngineEvent::RendererPosition folds reports in. Deliberately generic, NOT Cast-shaped: [canon-685a](/canon/yaks/68/canon-685a.md) feeds AVTransport GetPositionInfo/RelTime into the same event.
 
 All three design traps addressed. (1) Wall-time free-run: RendererClock anchor + Instant, no RT callback needed. (2) No hard-seek per report: corrections slew (drift/4 when the renderer is ahead, drift/8 when behind -- gentler backward, because 'behind' is what a coarse-reporting renderer looks like; DLNA RelTime's whole-second truncation reads as a permanent half-second lag). Only a divergence over RendererClock::SNAP (1.5s) snaps. (3) Epoch/seq contract: a reconcile is handled BEFORE the generic input path, so it never bumps seq and never touches FrameClock::seek -- clients cannot read routine reconciliation as the user seeking twice a second.
 
@@ -67,7 +67,7 @@ verify: `cargo test -p canon-core --lib && cargo test -p canon-sink --lib cast` 
 
 *Joel Webber*
 
-REGROWN: the claim 'accurate cast position' does not survive a seek. Found within minutes of having canon-444b's scriptable client, by piping 'sink Tunes / enqueue 33348478 / sleep 25 / seek +30 / sleep 8 / pause / play' at the daemon. Two distinct defects, both invisible to steady-state playback:
+REGROWN: the claim 'accurate cast position' does not survive a seek. Found within minutes of having [canon-444b](/canon/yaks/44/canon-444b.md)'s scriptable client, by piping 'sink Tunes / enqueue 33348478 / sleep 25 / seek +30 / sleep 8 / pause / play' at the daemon. Two distinct defects, both invisible to steady-state playback:
 
 (1) RENDERER REPORTS ARE STREAM-RELATIVE, NOT SOURCE-TIMELINE. Seeking restarts the stream at the seek point (open_stream_at is segment-granular and returns start_ms), and a Cast receiver reports current_time relative to the media it was handed -- so after seeking to 0:47 the device correctly reported 0:00, 0:04, 0:06 and reconcile dragged our position down with it. Observed: 'playing 0:21' -> seek -> 'loading 0:47' -> 'loading 0:04'. RendererClock must know the stream's origin on the source timeline and add it to every report. This generalises: DLNA RelTime is likewise relative to the current track URI, so the origin belongs in the clock, not in Cast-specific glue.
 
@@ -90,7 +90,7 @@ AFTER (same command that produced the failure):
   pause -> paused 0:58 -> play -> playing 0:58 -> 1:00, 1:01 ...
 Position lands on the seek target and keeps counting, the state leaves Loading on the device's say-so, and pause freezes rather than drifting.
 
-Worth remembering: steady-state playback looked perfect for 42s and hid both of these. It took a transport action (seek) against real hardware to expose them, which is the argument for canon-444b existing at all.
+Worth remembering: steady-state playback looked perfect for 42s and hid both of these. It took a transport action (seek) against real hardware to expose them, which is the argument for [canon-444b](/canon/yaks/44/canon-444b.md) existing at all.
 
 #### 2026-09-23T04:09:03Z
 
@@ -102,4 +102,4 @@ verify: `cargo test -p canon-core --lib && cargo test -p canon-sink --lib cast` 
 
 *Joel Webber*
 
-CORRECTION (2026-09-23, canon-ba30 review): the line above, pause freezes rather than drifting, does not hold on a longer pause. The pause never reaches the speaker: the controller only stops the feed loop, the LS50 plays out 15s+ of buffer while reporting Playing, and the player follows the device. The 3s pause in this evidence was shorter than the device buffer, so it could not show the difference. The position-accuracy claim this yak is about is unaffected. Tracked as canon-44f4.
+CORRECTION (2026-09-23, [canon-ba30](/canon/yaks/ba/canon-ba30.md) review): the line above, pause freezes rather than drifting, does not hold on a longer pause. The pause never reaches the speaker: the controller only stops the feed loop, the LS50 plays out 15s+ of buffer while reporting Playing, and the player follows the device. The 3s pause in this evidence was shorter than the device buffer, so it could not show the difference. The position-accuracy claim this yak is about is unaffected. Tracked as [canon-44f4](/canon/yaks/44/canon-44f4.md).

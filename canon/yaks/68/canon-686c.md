@@ -61,7 +61,7 @@ Decision: Joel answered the open questions in chat (2026-11-21), all with the le
 
 *tui-design*
 
-Filed the build as canon-3c5e: phases canon-5781, canon-f1d2, canon-032a, canon-1c6e, canon-ed4b, canon-2feb, and the art endpoint canon-5a2c, ordered by dependencies. Next: canon-ffd3, then toque yak-4b3b.
+Filed the build as [canon-3c5e](/canon/yaks/3c/canon-3c5e.md): phases [canon-5781](/canon/yaks/57/canon-5781.md), [canon-f1d2](/canon/yaks/f1/canon-f1d2.md), [canon-032a](/canon/yaks/03/canon-032a.md), [canon-1c6e](/canon/yaks/1c/canon-1c6e.md), [canon-ed4b](/canon/yaks/ed/canon-ed4b.md), [canon-2feb](/canon/yaks/2f/canon-2feb.md), and the art endpoint [canon-5a2c](/canon/yaks/5a/canon-5a2c.md), ordered by dependencies. Next: [canon-ffd3](/canon/yaks/ff/canon-ffd3.md), then toque yak-4b3b.
 
 #### 2026-11-21T04:48:41Z
 

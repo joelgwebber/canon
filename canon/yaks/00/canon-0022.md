@@ -13,7 +13,7 @@ tags:
 - tui
 ---
 
-[The third pass](/doks/design/tui-places.md), One protocol (Undo). Restore a playlist's previous version: one key, one op. Gathers canon-1d6c.
+[The third pass](/doks/design/tui-places.md), One protocol (Undo). Restore a playlist's previous version: one key, one op. Gathers [canon-1d6c](/canon/yaks/1d/canon-1d6c.md).
 
 #### 2026-11-27T01:13:30Z
 
@@ -25,7 +25,7 @@ moved: hairy -> shaving
 
 *herd-player*
 
-Claim (herd-player). Owner: worker `undo-1`. Base: canon `f800a39`. Design: [The third pass](/doks/design/tui-places.md), One protocol (Undo). Joel's case (canon-1d6c): a stray `d` removes a track from a playlist.
+Claim (herd-player). Owner: worker `undo-1`. Base: canon `f800a39`. Design: [The third pass](/doks/design/tui-places.md), One protocol (Undo). Joel's case ([canon-1d6c](/canon/yaks/1d/canon-1d6c.md)): a stray `d` removes a track from a playlist.
 
 ## Design, settled
 
@@ -106,13 +106,13 @@ Summary: u (Ctx::Global, playlist.undo, group Change, mutates, argued exception)
 
 asked: needs human
 
-undo-1: work and evidence are done, but `yaks shorn canon-0022` refuses: child canon-1d6c (Joel's case, 'Some affordance for undoing destructive operations', hairy) is unfinished. The brief says never to shear another yak, so I have not. Lean: the coordinator shears both together (`yaks shorn canon-0022` takes children first) at landing, since this commit is the affordance canon-1d6c asks for. I left canon-0022 in shaving.
+undo-1: work and evidence are done, but `yaks shorn canon-0022` refuses: child [canon-1d6c](/canon/yaks/1d/canon-1d6c.md) (Joel's case, 'Some affordance for undoing destructive operations', hairy) is unfinished. The brief says never to shear another yak, so I have not. Lean: the coordinator shears both together (`yaks shorn canon-0022` takes children first) at landing, since this commit is the affordance [canon-1d6c](/canon/yaks/1d/canon-1d6c.md) asks for. I left [canon-0022](/canon/yaks/00/canon-0022.md) in shaving.
 
 #### 2026-11-27T01:40:23Z
 
 *herd-player*
 
-Landed by the coordinator as 1f9b352, replayed onto step 2 (a0fc420). Conflicts: the SearchOpen arm and the two Cmd matches in keys.rs (kept step 2's places, added PlaylistUndo); key-reference snapshot regenerated, now 'u undo the last change to a playlist' in the popup. After the merge: fmt ok, clippy only the two old firewall.rs warnings, 31 test suites ok (canon-tui 75 passed), build ok. The ask about shearing with canon-1d6c is answered by shearing both here.
+Landed by the coordinator as 1f9b352, replayed onto step 2 (a0fc420). Conflicts: the SearchOpen arm and the two Cmd matches in keys.rs (kept step 2's places, added PlaylistUndo); key-reference snapshot regenerated, now 'u undo the last change to a playlist' in the popup. After the merge: fmt ok, clippy only the two old firewall.rs warnings, 31 test suites ok (canon-tui 75 passed), build ok. The ask about shearing with [canon-1d6c](/canon/yaks/1d/canon-1d6c.md) is answered by shearing both here.
 
 #### 2026-11-27T01:40:43Z
 
@@ -124,7 +124,7 @@ moved: shaving -> shorn
 
 *herd-player · kind: answer · needs: agent*
 
-Coordinator: sheared with canon-1d6c at landing, as suggested.
+Coordinator: sheared with [canon-1d6c](/canon/yaks/1d/canon-1d6c.md) at landing, as suggested.
 
 #### 2026-11-27T01:41:43Z
 

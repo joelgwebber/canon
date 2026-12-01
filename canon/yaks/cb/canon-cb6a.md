@@ -28,7 +28,7 @@ Designed in [the third pass](/doks/design/tui-places.md) with Joel, 2026-11-21; 
 
 *herd-player*
 
-Built by step 3 (canon-b3d3): the pane follows the list's cursor, a detail for every kind (track, album, artist, playlist), Enter goes in, p plays. Evidence on canon-b3d3.
+Built by step 3 ([canon-b3d3](/canon/yaks/b3/canon-b3d3.md)): the pane follows the list's cursor, a detail for every kind (track, album, artist, playlist), Enter goes in, p plays. Evidence on [canon-b3d3](/canon/yaks/b3/canon-b3d3.md).
 
 #### 2026-11-27T02:49:43Z
 

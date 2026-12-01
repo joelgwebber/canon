@@ -22,7 +22,7 @@ EXISTENCE PROOF of the workaround: librespot (github.com/librespot-org/librespot
 
 HARD CONSTRAINT: librespot is Premium-only, permanently and by policy ('We will not support any features to make librespot compatible with free accounts'). So a Spotify audio source requires a Premium account; free accounts are a non-starter for streaming (library/metadata import could still work on any account).
 
-ToS/risk posture: same as the Tidal decision on canon-94cc — librespot's own README says connecting this way is 'probably forbidden by them. Use at your own risk.' Treat a Spotify source as the same personal-use, degrade-honestly posture, and likely off-by-default.
+ToS/risk posture: same as the Tidal decision on [canon-94cc](/canon/yaks/94/canon-94cc.md) — librespot's own README says connecting this way is 'probably forbidden by them. Use at your own risk.' Treat a Spotify source as the same personal-use, degrade-honestly posture, and likely off-by-default.
 
 SHAPE IF WE EVER BUILD IT: a SpotifySource = official Web API for library/browse/metadata + librespot for audio (Premium-gated), implementing the same Source trait as Tidal. Also validates that the trait's seams (auth lifecycle, resolve-to-stream, MediaSource) generalise beyond Tidal — which is the whole point of the service-agnostic library (F). Next step when picked up: prototype librespot audio fetch for one track + Web API saved-tracks pull, behind the Source trait, nothing wired into playback yet.
 
@@ -30,7 +30,7 @@ SHAPE IF WE EVER BUILD IT: a SpotifySource = official Web API for library/browse
 
 *Joel Webber*
 
-Answered and built: Spotify works as a canon source on both halves. Library via the Web API (own dev-mode app, spotify.web: search, saved library, own playlists, import), audio via librespot (Premium, spotify.librespot: Ogg Vorbis 320, seekable), with Tidal preferred for plays by default. Design and research: docs/connections.md (canon-699d).
+Answered and built: Spotify works as a canon source on both halves. Library via the Web API (own dev-mode app, spotify.web: search, saved library, own playlists, import), audio via librespot (Premium, spotify.librespot: Ogg Vorbis 320, seekable), with Tidal preferred for plays by default. Design and research: docs/connections.md ([canon-699d](/canon/yaks/69/canon-699d.md)).
 
 #### 2026-09-26T21:23:28Z
 

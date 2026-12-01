@@ -21,7 +21,7 @@ Make a remote playlist or mix a first-class, read-only ordered-tracks source, sa
 
 *Joel Webber*
 
-Claimed for parallel lane canon-5b2b (worktree wt/canon-5b2b). Scope: canon-core catalog.rs (new Catalog::playlist(source) -> SourcePlaylist, default impl may scan playlists() so existing impls keep compiling; Tidal/Spotify may override for efficiency), canon-library lib.rs (extend tracks_named ~L120-169 to expand ItemRef::Service{kind:Playlist} like the existing Mix arm; add Library::service_playlists near mixes() ~L740-755), canon-api protocol.rs + server.rs (new listing op, mirror Mixes/Mix), canon-daemon control.rs (listing command, mirror the existing "mixes" case ~L305). Evidence: the verify command above. Coordinator resolves any textual conflict in protocol.rs/control.rs against sibling lanes at merge.
+Claimed for parallel lane [canon-5b2b](/canon/yaks/5b/canon-5b2b.md) (worktree wt/canon-5b2b). Scope: canon-core catalog.rs (new Catalog::playlist(source) -> SourcePlaylist, default impl may scan playlists() so existing impls keep compiling; Tidal/Spotify may override for efficiency), canon-library lib.rs (extend tracks_named ~L120-169 to expand ItemRef::Service{kind:Playlist} like the existing Mix arm; add Library::service_playlists near mixes() ~L740-755), canon-api protocol.rs + server.rs (new listing op, mirror Mixes/Mix), canon-daemon control.rs (listing command, mirror the existing "mixes" case ~L305). Evidence: the verify command above. Coordinator resolves any textual conflict in protocol.rs/control.rs against sibling lanes at merge.
 
 #### 2026-10-01T01:48:58Z
 
@@ -44,9 +44,9 @@ Shape of /v1/playlists/<uuid> checked first with `canon tidal-get` so the Tidal 
     ... 8 playlists
 
 Copy (create_playlist) from a service playlist, end to end, then cleaned up:
-  printf "playlists\npl new canon-5b2b scratch\npl add #3\npl show\npl delete\npl\nquit\n" | canon control ...
-    playlist: canon-5b2b scratch (0 tracks)
-    canon-5b2b scratch
+  printf "playlists\npl new [canon-5b2b](/canon/yaks/5b/canon-5b2b.md) scratch\npl add #3\npl show\npl delete\npl\nquit\n" | canon control ...
+    playlist: [canon-5b2b](/canon/yaks/5b/canon-5b2b.md) scratch (0 tracks)
+    [canon-5b2b](/canon/yaks/5b/canon-5b2b.md) scratch
       #1   Seven Sons of Bjorn - GoGo Penguin . Fanfares  5:18
       #2   Seven Hunters - Hidden Orchestra . Archipelago  9:37
       #3   Bardo (Live from Studio 2, Abbey Road Studios, London / 2020) - GoGo Penguin  6:00

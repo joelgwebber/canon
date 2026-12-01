@@ -47,7 +47,7 @@ Decision: design settled with Joel (thread "The great decoupling"). Children car
 
 **Accepted costs / consequences**
 - Speakers become per-player: closing a laptop that drives Kitchen stops Kitchen. The always-on box runs the server plus a headless player.
-- The server needs a LAN bind, a firewall rule (the canon-6227 startup check moves with it), and auth. Cast/DLNA firewall/multicast issues become each player's environment problem.
+- The server needs a LAN bind, a firewall rule (the [canon-6227](/canon/yaks/62/canon-6227.md) startup check moves with it), and auth. Cast/DLNA firewall/multicast issues become each player's environment problem.
 - Local-output position stops flowing through the shared `Arc<FrameClock>` and arrives as reports: a third case for `position.rs`; needs hardware checking.
 - Renderer path decodes and re-encodes FLAC twice. Cheap; accepted rather than special-casing passthrough. The codec survey is its own later yak.
 
@@ -55,7 +55,7 @@ Decision: design settled with Joel (thread "The great decoupling"). Children car
 
 *delta:The Great Decoupling*
 
-Children, in rough order: canon-e329 (protocol crate) and canon-973d (actor per player) first; canon-806d (executor role) on both; canon-040e (FLAC endpoint), canon-5ce4 (position as reports) and canon-65d2 (auth) alongside; canon-1ad8 (the first player) on all of those; canon-7196 (headless player) after it. canon-3f01 (codec survey) is later and blocks nothing.
+Children, in rough order: [canon-e329](/canon/yaks/e3/canon-e329.md) (protocol crate) and [canon-973d](/canon/yaks/97/canon-973d.md) (actor per player) first; [canon-806d](/canon/yaks/80/canon-806d.md) (executor role) on both; [canon-040e](/canon/yaks/04/canon-040e.md) (FLAC endpoint), [canon-5ce4](/canon/yaks/5c/canon-5ce4.md) (position as reports) and [canon-65d2](/canon/yaks/65/canon-65d2.md) (auth) alongside; [canon-1ad8](/canon/yaks/1a/canon-1ad8.md) (the first player) on all of those; [canon-7196](/canon/yaks/71/canon-7196.md) (headless player) after it. [canon-3f01](/canon/yaks/3f/canon-3f01.md) (codec survey) is later and blocks nothing.
 
 #### 2026-10-18T15:38:15Z
 
@@ -68,7 +68,7 @@ Done and verified on hardware: protocol crate (e329), actor per player + persist
 Joel uses serve + player day to day; switching across devices works.
 
 Open under this yak:
-- canon-7196: `canon player --headless` exists; untested on the real always-on box / a box with no audio device.
-- canon-934b: players never stream Tidal hi-res (controllers open at Lossless).
+- [canon-7196](/canon/yaks/71/canon-7196.md): `canon player --headless` exists; untested on the real always-on box / a box with no audio device.
+- [canon-934b](/canon/yaks/93/canon-934b.md): players never stream Tidal hi-res (controllers open at Lossless).
 - SSDP fallback warning and a no-output serve mode: filed as children today.
 Not verified anywhere: a player on a second machine; the librespot path through /audio (no librespot login on the server).

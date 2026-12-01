@@ -11,13 +11,13 @@ description: 'Now, Library and Sources replace the tabs; the pane shows the row 
 
 # The canon TUI, third pass: three places and a pane that follows
 
-Status: agreed with Joel, 2026-11-21. Tracked by [canon-3c5e](/canon/yaks/canon-3c5e.md). Follows
+Status: agreed with Joel, 2026-11-21. Tracked by [canon-3c5e](/canon/yaks/3c/canon-3c5e.md). Follows
 [the second pass](/doks/design/tui-player.md), whose six phases shipped (theme, command table,
 list and pane, history, art, keys and mouse); its keys, history, art and theme stand. This dok
 changes what the views are and what the pane follows, and it gathers the ideas in
-[canon-603e](/canon/yaks/canon-603e.md), [canon-abaa](/canon/yaks/canon-abaa.md),
-[canon-2b45](/canon/yaks/canon-2b45.md), [canon-2b75](/canon/yaks/canon-2b75.md),
-[canon-cb6a](/canon/yaks/canon-cb6a.md) and [canon-5590](/canon/yaks/canon-5590.md) into one
+[canon-603e](/canon/yaks/60/canon-603e.md), [canon-abaa](/canon/yaks/ab/canon-abaa.md),
+[canon-2b45](/canon/yaks/2b/canon-2b45.md), [canon-2b75](/canon/yaks/2b/canon-2b75.md),
+[canon-cb6a](/canon/yaks/cb/canon-cb6a.md) and [canon-5590](/canon/yaks/55/canon-5590.md) into one
 design.
 
 ## Why
@@ -96,7 +96,7 @@ client) to copy.
 ## One protocol behind every interface
 
 Each thing the TUI does is a protocol op; `canon control` and, later, MCP
-([canon-c67f](/canon/yaks/canon-c67f.md)) call the same ops. No interface is more expressive than
+([canon-c67f](/canon/yaks/c6/canon-c67f.md)) call the same ops. No interface is more expressive than
 another.
 
 - **Replies that stream:** a reply can say more is coming (`more: true`), and a request's last
@@ -109,7 +109,7 @@ another.
 - **New ops and fields:** a track's detail; service links in views; Library's `query` used by the
   TUI.
 - **A test that `control` reaches every op,** so the interfaces can't drift apart.
-- **Undo** ([canon-1d6c](/canon/yaks/canon-1d6c.md)) as restoring a playlist's previous version,
+- **Undo** ([canon-1d6c](/canon/yaks/1d/canon-1d6c.md)) as restoring a playlist's previous version,
   which canon already records: one key, one op.
 
 ## Decisions

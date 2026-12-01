@@ -26,7 +26,7 @@ verify: `cargo test -p canon-core --lib` -> PASS (exit 0)
 All four children shorn: 5afb (player actor + event bus), e5e8 (FrameClock: atomic frames + device epoch), 9487 (snapshot/seq stream), 08a9 (device and sink changes as first-class transitions).
 
 The parent's claim -- everything that can change playback reality flows through one state machine that re-emits, so the published view cannot silently desync (the tide-2f85 class) -- held up under pressure it was not originally designed against, and got sharper for it:
-- Position grew a second authority (canon-bc84) without a second state machine: PositionDrive picks which clock owns position per stream, and the renderer's reports enter as ordinary EngineEvents.
+- Position grew a second authority ([canon-bc84](/canon/yaks/bc/canon-bc84.md)) without a second state machine: PositionDrive picks which clock owns position per stream, and the renderer's reports enter as ordinary EngineEvents.
 - The Command/EngineEvent split earned itself twice. Device reports arrive as engine events, never as commands, so the player can tell 'the speaker is playing' from 'someone pressed play'.
 - The seq contract survived continuous reconciliation at ~2/sec: handle() now returns Transition, so only a real change bumps seq, and routine corrections re-emit under the same one.
 

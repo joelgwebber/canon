@@ -13,7 +13,7 @@ tags:
 verify: cargo test -p canon-library radio && cargo test -p canon-core settings && cargo test -p canon-daemon autoplay
 ---
 
-Catalog::radio and similar_artists exist (canon-b989). Surface them: radio {item} (a track or artist) -> tracks as library views, similar {item} -> artists; queue_add can take a radio. Autoplay: an opt-in setting that, when the queue runs out, extends it with radio seeded from the last track, so playback never just stops.
+Catalog::radio and similar_artists exist ([canon-b989](/canon/yaks/b9/canon-b989.md)). Surface them: radio {item} (a track or artist) -> tracks as library views, similar {item} -> artists; queue_add can take a radio. Autoplay: an opt-in setting that, when the queue runs out, extends it with radio seeded from the last track, so playback never just stops.
 
 #### 2026-09-23T22:02:38Z
 

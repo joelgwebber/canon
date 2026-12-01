@@ -21,7 +21,7 @@ SearchResults currently holds only tracks, albums and artists. Add playlists (an
 
 *Joel Webber*
 
-Claimed for parallel lane canon-d9e9 (worktree wt/canon-d9e9). Scope: SearchResults gains a playlists field (canon-core/src/catalog.rs), Catalog::search impls in canon-tidal and canon-spotify, Library::search (lib.rs), SearchView/api/protocol.rs, control.rs search display, open-by-url/id. Hint: SearchResults already derives Default; canon-spotify/src/catalog.rs already builds it via SearchResults::default() (low risk), but canon-tidal/src/catalog.rs:366 and canon-library/src/lib.rs:1199 construct it as a full literal and need the new field added explicitly. Evidence: the verify command above. Coordinator resolves any textual conflict in protocol.rs/control.rs against sibling lanes at merge.
+Claimed for parallel lane [canon-d9e9](/canon/yaks/d9/canon-d9e9.md) (worktree wt/canon-d9e9). Scope: SearchResults gains a playlists field (canon-core/src/catalog.rs), Catalog::search impls in canon-tidal and canon-spotify, Library::search (lib.rs), SearchView/api/protocol.rs, control.rs search display, open-by-url/id. Hint: SearchResults already derives Default; canon-spotify/src/catalog.rs already builds it via SearchResults::default() (low risk), but canon-tidal/src/catalog.rs:366 and canon-library/src/lib.rs:1199 construct it as a full literal and need the new field added explicitly. Evidence: the verify command above. Coordinator resolves any textual conflict in protocol.rs/control.rs against sibling lanes at merge.
 
 #### 2026-10-01T02:17:57Z
 
@@ -69,4 +69,4 @@ verify: `cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D
 
 *Joel Webber*
 
-Merge check against main@e46f190 (canon-4b3b, merge, landed after this lane branched): git merge main auto-merges with no conflict in protocol.rs, server.rs, control.rs, lib.rs or arch.md, and the full green bar passes on the merged tree. Trial merge aborted, so this lane stays one commit.
+Merge check against main@e46f190 ([canon-4b3b](/canon/yaks/4b/canon-4b3b.md), merge, landed after this lane branched): git merge main auto-merges with no conflict in protocol.rs, server.rs, control.rs, lib.rs or arch.md, and the full green bar passes on the merged tree. Trial merge aborted, so this lane stays one commit.

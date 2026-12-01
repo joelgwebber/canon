@@ -14,7 +14,7 @@ tags:
 verify: cargo test -p canon-library an_import_is_idempotent && cargo test -p canon-tidal catalog
 ---
 
-So the library starts as the user's, not empty. Catalog::favorites (tracks/albums/artists with when they were added) and Catalog::playlists (the account's playlists with their tracks). Library::import saves favorites with their original dates and brings each service playlist in as a canon playlist bound to its service id, so importing again updates it instead of duplicating. One-way: canon never writes back (export is canon-65f7 proper). API op import; canon control import.
+So the library starts as the user's, not empty. Catalog::favorites (tracks/albums/artists with when they were added) and Catalog::playlists (the account's playlists with their tracks). Library::import saves favorites with their original dates and brings each service playlist in as a canon playlist bound to its service id, so importing again updates it instead of duplicating. One-way: canon never writes back (export is [canon-65f7](/canon/yaks/65/canon-65f7.md) proper). API op import; canon control import.
 
 #### 2026-09-23T22:10:57Z
 

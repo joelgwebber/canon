@@ -23,7 +23,7 @@ Scope for this pass (recorded so the fan-out siblings can build on it): deliver 
 - Liveness as an EVENT, not a poll: health() returns a watch::Receiver<SinkHealth>, so the player awaits a transition to Failed and fails back — teardown keys off liveness, never a discovery-remove.
 - The RAII un-silence primitive: OutputRoute / LocalGate / RouteGuard. A single lock-free word (generation token, 0 = local owns output) that the local RT callback will consult; the ONLY way to restore local is dropping the guard, so no teardown/error/panic path can leave local silenced forever (tideway tide-4000.x).
 DECISION: 'local' is modelled as the DEFAULT route (no network Sink holds it), not a fake LocalSink whose no-op pause/seek would lie. select_sink('local') = drop the route guard; select_sink(cast) = take it. Recording this because the original sketch listed a LocalSink type.
-DEFERRED to canon-dde4 (where it's first exercised end-to-end): threading Arc<LocalGate> into AudioPlayer::start so the cpal callback emits silence when routed away. Landing that dormant now would be un-exercised hot-path code; the gate's own logic is fully tested here in isolation.
+DEFERRED to [canon-dde4](/canon/yaks/dd/canon-dde4.md) (where it's first exercised end-to-end): threading Arc<LocalGate> into AudioPlayer::start so the cpal callback emits silence when routed away. Landing that dormant now would be un-exercised hot-path code; the gate's own logic is fully tested here in isolation.
 
 #### 2026-09-22T22:10:21Z
 
@@ -40,4 +40,4 @@ Shorn. Landed in canon-core (crates/canon-core/src/sink.rs + lib.rs exports):
 - SinkHealth + liveness-as-event: health() -> watch::Receiver<SinkHealth>; player awaits Failed and fails back to local. No polling.
 - RAII un-silence: OutputRoute / LocalGate / RouteGuard. Lock-free generation-token gate (0 = local owns output). take() mutes local; the guard's Drop (and ONLY that) restores it; a superseded guard's drop is a CAS no-op so switching renderers never flickers local audible.
 Evidence: cargo test -p canon-core (10 pass incl. 6 route-invariant tests + object-safety/liveness); workspace fmt clean, clippy 0 warnings, all tests green.
-Deferred (as scoped above): AudioPlayer cpal callback consulting Arc<LocalGate> lands in canon-dde4 where a real network route first exercises it.
+Deferred (as scoped above): AudioPlayer cpal callback consulting Arc<LocalGate> lands in [canon-dde4](/canon/yaks/dd/canon-dde4.md) where a real network route first exercises it.

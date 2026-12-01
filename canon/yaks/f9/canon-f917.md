@@ -12,7 +12,7 @@ tags:
 verify: cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace && cargo build --workspace
 ---
 
-Remove the playlist-binding path from Library::import (canon-4fb2): bulk import goes back to favorites only. Add a migration that drops any existing playlist bindings (kind=Playlist in the bindings table) without touching the playlists or their tracks -- an imported playlist just becomes an ordinary local one, edits and all. This is the yak that stops destroying local edits on re-import; do it before anything else in this design.
+Remove the playlist-binding path from Library::import ([canon-4fb2](/canon/yaks/4f/canon-4fb2.md)): bulk import goes back to favorites only. Add a migration that drops any existing playlist bindings (kind=Playlist in the bindings table) without touching the playlists or their tracks -- an imported playlist just becomes an ordinary local one, edits and all. This is the yak that stops destroying local edits on re-import; do it before anything else in this design.
 
 #### 2026-10-01T01:36:24Z
 

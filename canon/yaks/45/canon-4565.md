@@ -14,7 +14,7 @@ tags:
 - tui
 ---
 
-[The third pass](/doks/design/tui-places.md), Three places (Sources) and One protocol. The grouped Sources list; search everywhere streamed per service; Library's / as a server filter. Gathers canon-2b45.
+[The third pass](/doks/design/tui-places.md), Three places (Sources) and One protocol. The grouped Sources list; search everywhere streamed per service; Library's / as a server filter. Gathers [canon-2b45](/canon/yaks/2b/canon-2b45.md).
 
 #### 2026-11-27T03:20:34Z
 
@@ -34,9 +34,9 @@ moved: hairy -> shaving
 
 Closed (coordinator) by review: its contents shipped with steps 1 and 2, checked here against the dok.
 
-- **The grouped Sources list:** one list, Tidal (Search, Playlists, Mixes), Spotify (Search, Playlists), Everywhere (Search), built by the client. Shipped in canon-44f1 (a0fc420).
-- **Search everywhere streamed per service:** `Search { service: None }`, one partial per service, then the merged final. Shipped in canon-9cc1 (472ab46); the TUI folds partials (`Page::fold_partial`).
-- **Library's `/` as a server filter:** `Source::Library(kind, query)`, kept across kinds, `holding "…"` in the kind row. Shipped in canon-44f1.
+- **The grouped Sources list:** one list, Tidal (Search, Playlists, Mixes), Spotify (Search, Playlists), Everywhere (Search), built by the client. Shipped in [canon-44f1](/canon/yaks/44/canon-44f1.md) (a0fc420).
+- **Search everywhere streamed per service:** `Search { service: None }`, one partial per service, then the merged final. Shipped in [canon-9cc1](/canon/yaks/9c/canon-9cc1.md) (472ab46); the TUI folds partials (`Page::fold_partial`).
+- **Library's `/` as a server filter:** `Source::Library(kind, query)`, kept across kinds, `holding "…"` in the kind row. Shipped in [canon-44f1](/canon/yaks/44/canon-44f1.md).
 
 Evidence, live headless on 7399:
 

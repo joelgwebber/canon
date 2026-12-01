@@ -14,7 +14,7 @@ tags:
 - cast
 ---
 
-reconnect() gets one select_sink, i.e. connect_settled's 3 attempts 1s apart (~2.3s). canon-5303's drop was Tunes closing its Cast session and refusing :8009 for at least that long, i.e. its Cast service restarting. Keep trying for ~30s, and meanwhile hold the listener's position (the renderer clock otherwise extrapolates through the outage, and the restart lands that far ahead) and stop feeding a stream nothing consumes. Needs canon-9bce, or a speaker that ignores TCP makes each attempt last minutes.
+reconnect() gets one select_sink, i.e. connect_settled's 3 attempts 1s apart (~2.3s). [canon-5303](/canon/yaks/53/canon-5303.md)'s drop was Tunes closing its Cast session and refusing :8009 for at least that long, i.e. its Cast service restarting. Keep trying for ~30s, and meanwhile hold the listener's position (the renderer clock otherwise extrapolates through the outage, and the restart lands that far ahead) and stop feeding a stream nothing consumes. Needs [canon-9bce](/canon/yaks/9b/canon-9bce.md), or a speaker that ignores TCP makes each attempt last minutes.
 
 #### 2026-10-04T16:51:14Z
 

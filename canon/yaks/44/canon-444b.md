@@ -11,9 +11,9 @@ tags:
 verify: cargo test -p canon-daemon --bin canon control
 ---
 
-Verifying canon-bc84 on real hardware needed a client that could list sinks, select one, enqueue a track and print snapshots non-interactively. 'canon control' is a raw-mode keypress TUI, so it cannot be driven from a script or by an agent, and the gap was filled with a throwaway Python websockets script under target/ (gitignored, now gone).
+Verifying [canon-bc84](/canon/yaks/bc/canon-bc84.md) on real hardware needed a client that could list sinks, select one, enqueue a track and print snapshots non-interactively. 'canon control' is a raw-mode keypress TUI, so it cannot be driven from a script or by an agent, and the gap was filled with a throwaway Python websockets script under target/ (gitignored, now gone).
 
-Every future network-sink yak needs the same harness -- canon-685a (DLNA) most immediately, since proving a renderer's position feedback works means watching published snapshots against device reports over a real session.
+Every future network-sink yak needs the same harness -- [canon-685a](/canon/yaks/68/canon-685a.md) (DLNA) most immediately, since proving a renderer's position feedback works means watching published snapshots against device reports over a real session.
 
 Shape: non-interactive ops on the existing ws control plane, e.g. 'canon ctl list-sinks', 'canon ctl select-sink Tunes', 'canon ctl enqueue tidal:520285418', 'canon ctl watch --json'. A line-oriented --json mode makes it pipeable, and is also the natural thing for an agent to drive, which is one of canon's stated goals anyway.
 

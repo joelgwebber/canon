@@ -13,7 +13,7 @@ tags:
 - tui
 ---
 
-[The third pass](/doks/design/tui-places.md), Three places. Now / Library / Sources replace Queue / Library / Playlists / Search; canon's playlists join Library; Library's kind is a visible row (tracks · albums · artists · playlists); Settings stays on ,. Gathers canon-603e, canon-abaa.
+[The third pass](/doks/design/tui-places.md), Three places. Now / Library / Sources replace Queue / Library / Playlists / Search; canon's playlists join Library; Library's kind is a visible row (tracks · albums · artists · playlists); Settings stays on ,. Gathers [canon-603e](/canon/yaks/60/canon-603e.md), [canon-abaa](/canon/yaks/ab/canon-abaa.md).
 
 #### 2026-11-27T01:08:26Z
 

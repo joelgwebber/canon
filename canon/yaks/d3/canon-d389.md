@@ -18,7 +18,7 @@ The device-code client (zU4XHVVkc2tDPo4t) is capped at Lossless. Hi-res (HiRes q
 
 *Joel Webber*
 
-SCOPE ESCALATION from live testing (see canon-4c55): PKCE is not just for hi-res — the device-code client can no longer stream ANY quality (Tidal returns 4005 on all playbackinfo/urlpostpaywall). PKCE (client 6BDSRdpK9hqEBTgU, auth-code + code_challenge, browser redirect capture) is now REQUIRED for ALL Tidal playback. This blocks the Tidal half of the audio pipeline. Priority raised.
+SCOPE ESCALATION from live testing (see [canon-4c55](/canon/yaks/4c/canon-4c55.md)): PKCE is not just for hi-res — the device-code client can no longer stream ANY quality (Tidal returns 4005 on all playbackinfo/urlpostpaywall). PKCE (client 6BDSRdpK9hqEBTgU, auth-code + code_challenge, browser redirect capture) is now REQUIRED for ALL Tidal playback. This blocks the Tidal half of the audio pipeline. Priority raised.
 
 #### 2026-09-22T16:30:45Z
 

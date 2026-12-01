@@ -11,9 +11,9 @@ tags:
 - network
 ---
 
-docs/device-quirks.md is the hand-kept record of what real renderers taught us (seeded from canon-c200). Make the actionable part of it structured, so canon can say so when a user picks a combination known to fail, rather than rediscovering it on metal.
+docs/device-quirks.md is the hand-kept record of what real renderers taught us (seeded from [canon-c200](/canon/yaks/c2/canon-c200.md)). Make the actionable part of it structured, so canon can say so when a user picks a combination known to fail, rather than rediscovering it on metal.
 
-Motivating case (canon-c200): KEF LS50 Wireless II over Cast drops our live chunked stream after 2-14 min; the same speaker over DLNA, and a Nest Hub over Cast, are fine.
+Motivating case ([canon-c200](/canon/yaks/c2/canon-c200.md)): KEF LS50 Wireless II over Cast drops our live chunked stream after 2-14 min; the same speaker over DLNA, and a Nest Hub over Cast, are fine.
 
 Shape to settle:
 - A quirk = a device matcher + protocol (+ optional output mode) + severity + a one-line consequence + a pointer into docs/device-quirks.md.

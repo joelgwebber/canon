@@ -31,8 +31,8 @@ The executor's consumer watchdog also has to leave a paused renderer alone. Othe
 
 ## Related
 
-- canon-efa9: the same misreading mid-play (a drop with our feed still running). Not covered here.
-- canon-c200: the KEF's Cast drops of our live stream generally.
+- [canon-efa9](/canon/yaks/ef/canon-efa9.md): the same misreading mid-play (a drop with our feed still running). Not covered here.
+- [canon-c200](/canon/yaks/c2/canon-c200.md): the KEF's Cast drops of our live stream generally.
 
 #### 2026-11-11T18:16:24Z
 

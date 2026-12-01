@@ -13,7 +13,7 @@ tags:
 - tui
 ---
 
-No layout change. Replace the fixed Indexed(238) band with the terminal-derived surfaces from toque, so the TUI reads on light themes. Waits on toque yak-4b3b and on canon-ffd3.
+No layout change. Replace the fixed Indexed(238) band with the terminal-derived surfaces from toque, so the TUI reads on light themes. Waits on toque yak-4b3b and on [canon-ffd3](/canon/yaks/ff/canon-ffd3.md).
 
 #### 2026-11-21T05:00:17Z
 

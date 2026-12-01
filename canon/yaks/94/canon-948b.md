@@ -27,5 +27,5 @@ WHAT UPSTREAM WOULD NEED:
 
 WHAT IT WOULD SIMPLIFY IN CANON:
 - canon-sink::ssdp (~180 lines with tests) would reduce to a call to rupnp::discover_from per usable interface. That is modest: ours is small and well tested.
-- canon-2bb5 (DLNA eventing) could reuse upstream SUBSCRIBE/renew and propertyset/LastChange parsing, served from our own session HTTP server, instead of writing NOTIFY and LastChange parsing ourselves. This is the more valuable half.
+- [canon-2bb5](/canon/yaks/2b/canon-2bb5.md) (DLNA eventing) could reuse upstream SUBSCRIBE/renew and propertyset/LastChange parsing, served from our own session HTTP server, instead of writing NOTIFY and LastChange parsing ourselves. This is the more valuable half.
 If upstream is slow or unresponsive, nothing is lost: we already work around all of it.
