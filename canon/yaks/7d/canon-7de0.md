@@ -7,7 +7,6 @@ priority: 2
 created: '2026-12-18T01:31:29Z'
 tags:
 - dlna
-needs: agent
 ---
 
 Two issues:
@@ -94,3 +93,11 @@ Better news: The album art updates when I change tracks manually.
 But unfortunately:
 - When we move from one track to the next *without* skipping, the album art remains stuck.
 - When I change positions *within* a track, it often loses connection (the Samsung displays an "unsupported format" error, so maybe something to do with stream integrity?)
+
+#### 2026-12-18T02:10:00Z
+
+*dlna-7de0 · kind: pickup*
+
+picked up
+
+Shearing this for the Play-refusal fix (confirmed on the TV); the two remaining issues go to new yaks.
