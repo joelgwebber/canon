@@ -1,7 +1,7 @@
 ---
 id: canon-c9d7
 title: Samsung TV keeps the old album art when a track ends by itself
-status: hairy
+status: dead
 type: bug
 priority: 2
 created: '2026-12-18T02:10:12Z'
@@ -62,3 +62,9 @@ The TV offers only DLNA (no Cast in discovery), so this affects DLNA displays, a
 Possible small follow-up, not done: in `standard` mode, give `<res duration=...>` the stream's own length (the track's duration minus the seek offset), so the TV shows a length that agrees with its own position.
 
 Slaughtering as by design. Setting this output to `standard` is the switch for anyone who prefers the art to the gapless join.
+
+#### 2026-12-18T03:06:51Z
+
+*dlna-7de0 · kind: move · from: hairy · to: dead · thread: ksQQiyL7bhhlQWWBOTDgVPEcpJLOAMA6yJIBxBCA0aLJyrhJPreUvVwLftHG*
+
+moved: hairy -> dead
