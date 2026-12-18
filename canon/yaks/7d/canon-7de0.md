@@ -1,7 +1,7 @@
 ---
 id: canon-7de0
 title: State bugs over DLNA connection to "Samsung QN95BA 55"
-status: hairy
+status: shaving
 type: bug
 priority: 2
 created: '2026-12-18T01:31:29Z'
@@ -34,3 +34,9 @@ Server logs around the point of connection loss:
 2026-12-18T01:27:37.595846Z  INFO canon::players: player state player=default seq=891 state=Playing position_ms=81
 2026-12-18T01:27:37.764477Z  INFO canon::players: player state player=default seq=891 state=Playing position_ms=248
 ```
+
+#### 2026-12-18T01:39:05Z
+
+*delta:ksQQiyL7bhhlQWWBOTDgVPEcpJLOAMA6yJIBxBCA · kind: move · from: hairy · to: shaving · thread: ksQQiyL7bhhlQWWBOTDgVPEcpJLOAMA6yJIBxBCA0aLJyrhJPreUvVwLftHG*
+
+moved: hairy -> shaving
