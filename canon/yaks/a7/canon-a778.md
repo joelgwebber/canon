@@ -191,3 +191,9 @@ Side effect: a track start or seek no longer silently skips the first second or 
 *dlna-7de0*
 
 Joel confirmed on the TV with the 21:54 build: long seeks now work, and a seek takes well under a second to land, down from about 5s. Before the fix the TV got the header and then audio only at realtime, so its pre-roll buffer filled at 1x. Now it gets the up-to-10s lead in one burst.
+
+#### 2026-12-18T03:06:33Z
+
+*dlna-7de0 · kind: verify · result: pass*
+
+verify: `cargo test -p canon-sink stream_server` -> PASS (exit 0)
