@@ -35,3 +35,30 @@ Options:
 asked: needs human
 
 Is standard mode on the TV (art right, small gap between tracks) good enough, or should flow mode try to keep the TV's display current? Lean: standard for TVs, since a screen showing the wrong album is worse than a short gap.
+
+#### 2026-12-18T03:06:50Z
+
+*dlna-7de0*
+
+## Archaeology: this was decided on purpose
+
+[canon-77f8](/canon/yaks/77/canon-77f8.md) ("gapless and crossfade on network outputs"), decided with Joel on 2026-09-23:
+
+- `flow`, the default, plays one continuous stream across tracks. It gives gapless and crossfade on every renderer, with "static device metadata".
+- `standard` plays one stream per track. Its device metadata is right on display devices, with no gapless and no crossfade.
+- Device-mediated gapless (`SetNextAVTransportURI`, the Cast queue) was dropped, and [canon-3aea](/canon/yaks/3a/canon-3aea.md) was slaughtered. Research showed it is unreliable across UPnP renderers ("gaps due to UPnP limitation", per the squeeze2upnp docs), and Cast has no native gapless at all.
+- Per-track titles in flow mode could only come through ICY metadata, which renderers honour only for lossy codecs (MP3/AAC). Continuous FLAC therefore means static metadata.
+
+[canon-7dc5](/canon/yaks/7d/canon-7dc5.md) repeats the limitation for Cast cover art.
+
+## What it means on the Samsung
+
+- Art and title stay on the first track of a flow stream until a seek or skip starts a new stream. Both protocols behave this way, since the Cast default receiver also shows only the LOAD metadata.
+- Position on the TV resets to 0:00 on every seek, because the new stream starts at the seek point. Canon reads the TV's reports against that origin (settled architecture), so canon's own display is right.
+- Length shows 0:00 because our DIDL `<res>` carries no `duration`. A flow stream has no single length to give, and a seek's stream is the remainder of the track.
+
+The TV offers only DLNA (no Cast in discovery), so this affects DLNA displays, and Cast displays in flow mode.
+
+Possible small follow-up, not done: in `standard` mode, give `<res duration=...>` the stream's own length (the track's duration minus the seek offset), so the TV shows a length that agrees with its own position.
+
+Slaughtering as by design. Setting this output to `standard` is the switch for anyone who prefers the art to the gapless join.
