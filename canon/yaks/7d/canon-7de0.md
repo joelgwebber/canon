@@ -40,3 +40,16 @@ Server logs around the point of connection loss:
 *delta:ksQQiyL7bhhlQWWBOTDgVPEcpJLOAMA6yJIBxBCA · kind: move · from: hairy · to: shaving · thread: ksQQiyL7bhhlQWWBOTDgVPEcpJLOAMA6yJIBxBCA0aLJyrhJPreUvVwLftHG*
 
 moved: hairy -> shaving
+
+#### 2026-12-18T01:39:13Z
+
+*dlna-7de0*
+
+Diagnosis: the connection loss is the TV refusing `Play` after a track change, not a network drop.
+
+- The client log (`~/Library/Application Support/canon/logs/canon.log`, the `canon player` on the Mac) shows every track change on this TV, natural or `next`, ending in `renderer session lost: sink: dlna Play: The control point responded with status code 500` (01:12:22, 01:16:44, 01:27:37), then fallback to local.
+- Reproduced by hand with curl against `192.168.0.117:9197`: `SetAVTransportURI` while `PLAYING` is accepted, the TV goes `TRANSITIONING` (actions: `Stop` only), and `Play` answers HTTP 500 with UPnP fault `701 Transition not available`. Left alone, the TV goes `PLAYING` by itself about 4s later.
+- From `STOPPED` (a fresh connection) `Play` is accepted, which is why the first track always works.
+- rupnp drops the fault body of any non-200 reply, so canon only ever sees "status code 500", never the 701.
+
+Fix direction: a `Play` refused while the renderer is already `TRANSITIONING`/`PLAYING` is not a failed load; the poll and the consumer watchdog decide what happens next.
