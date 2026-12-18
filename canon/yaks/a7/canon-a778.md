@@ -144,3 +144,43 @@ Also note that there's no longer any error dialog on the TV when it disconnects,
 picked up
 
 Found it from Joel's answer: the long seeks land near the end of the track.
+
+#### 2026-12-18T02:54:20Z
+
+*dlna-7de0*
+
+## Cause
+
+The failing seeks land near the end of the track. Joel's server log shows `Migration` sought to 100.5s of 110s.
+
+- The network feed runs up to `NETWORK_LEAD` (10s) ahead of realtime as soon as a load starts.
+- `StreamBroadcaster::push` handed each chunk only to whoever was subscribed at that moment.
+- The TV fetches a second or more after the load, after two probing connections.
+
+So every load lost its opening seconds. A seek with less than about 10s left lost all of its audio: the stream was finished before the TV's real fetch arrived. The fetch got a FLAC header and an immediate end (`served=0 ended_by_us=true`), and the TV said "This file format is not supported".
+
+My first repro attempts seeked early in the track, which is why they were clean. One near-end attempt also seeked past the end, because Backstabber is 4:07, not the length I had assumed.
+
+Reproduced on the old build: after seeking with about 20s left, the TV played stream 2 for less than a second, went `STOPPED`, and canon skipped to the next track.
+
+## Fix (`436e3f6`)
+
+Pushed chunks are now kept, bounded by the ring's capacity, until a subscriber reads one off the live edge. A new subscriber gets them after the header and before the edge. Probes that read nothing don't use them up, and a joiner beside a consumer that is reading still gets only the edge.
+
+New unit tests in `stream_server.rs`:
+
+- `chunks_pushed_before_anyone_subscribes_reach_the_first_subscriber`
+- `a_stream_fed_in_full_before_the_fetch_still_serves_its_audio`
+- `a_probe_that_reads_nothing_leaves_the_audio_for_the_real_fetch`
+- `unheard_chunks_are_bounded_by_the_ring_capacity`
+
+## On the TV (new build)
+
+- Serve mode: seeked to 3:45 of 4:07. The TV played the rest of the track on one stream and flowed into the next track, with no `STOPPED`.
+- Remote player (`canon player` against a test serve, Joel's setup): seeked +150, then +60 to 3:44, played through 4:06 into "Army of Me", then +120 and -100. Every load went `TRANSITIONING` then `PLAYING`, with no session lost.
+
+Green bar: fmt clean; tests 504 passed, 0 failed; build OK. clippy has only the 2 warnings that were already there (`firewall.rs` dead code on macOS tests).
+
+Installed to `~/.cargo/bin/canon` at 21:54 local.
+
+Side effect: a track start or seek no longer silently skips the first second or so of audio, on Cast as well as DLNA.
