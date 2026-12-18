@@ -13,7 +13,7 @@ Two issues:
 - Album art shows up correctly on initial connection, but never updates afterwards.
 - "Next track" advances the album art image on the device, then loses connection immediately.
 
-Logs around the point of connection loss:
+Server logs around the point of connection loss:
 ```
 2026-12-18T01:27:35.346221Z  INFO canon::players: player state player=default seq=887 state=Playing position_ms=141105
 2026-12-18T01:27:35.383633Z  INFO canon::players: player state player=default seq=887 state=Playing position_ms=141173
