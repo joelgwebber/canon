@@ -7,6 +7,7 @@ priority: 2
 created: '2026-12-18T02:10:13Z'
 tags:
 - dlna
+needs: human
 ---
 
 Split from [canon-7de0](/canon/yaks/7d/canon-7de0.md). On the Samsung QN95BA 55 (DLNA, `192.168.0.117:9197`), seeking within a track often loses the session, and the TV shows "unsupported format".
@@ -43,3 +44,11 @@ Hypotheses not yet checked:
 Need from Joel: how he seeks (TUI key? held? how far into the track?), and his server's output around 02:05:55 and 02:07:13.
 
 Also seen once: on switching to the TV while it was paused on another controller's stream, `Play` was refused and the state check didn't cover it (02:11:49 in a test). It didn't recur on a retry. Commit `97b3bab` puts the renderer's state in that error from now on.
+
+#### 2026-12-18T02:21:05Z
+
+*dlna-7de0 · kind: ask · needs: human*
+
+asked: needs human
+
+Couldn't reproduce (seeks are clean in both serve and remote-player modes, see the last note). How were you seeking: TUI keys, held down, how far into the track? And does your server's output show anything around 02:05:55 and 02:07:13-02:07:37 UTC?
