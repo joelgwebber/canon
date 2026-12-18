@@ -7,6 +7,7 @@ priority: 2
 created: '2026-12-18T01:31:29Z'
 tags:
 - dlna
+verify: cargo test -p canon-sink a_refused_play_is_moot
 ---
 
 Two issues:
