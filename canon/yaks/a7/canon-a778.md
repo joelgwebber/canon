@@ -7,6 +7,7 @@ priority: 2
 created: '2026-12-18T02:10:13Z'
 tags:
 - dlna
+verify: cargo test -p canon-sink stream_server
 ---
 
 Split from [canon-7de0](/canon/yaks/7d/canon-7de0.md). On the Samsung QN95BA 55 (DLNA, `192.168.0.117:9197`), seeking within a track often loses the session, and the TV shows "unsupported format".
