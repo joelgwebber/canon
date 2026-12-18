@@ -1,7 +1,7 @@
 ---
 id: canon-a778
 title: Seeking on the Samsung TV loses the connection ("unsupported format")
-status: shaving
+status: shorn
 type: bug
 priority: 2
 created: '2026-12-18T02:10:13Z'
@@ -197,3 +197,15 @@ Joel confirmed on the TV with the 21:54 build: long seeks now work, and a seek t
 *dlna-7de0 · kind: verify · result: pass*
 
 verify: `cargo test -p canon-sink stream_server` -> PASS (exit 0)
+
+#### 2026-12-18T03:06:33Z
+
+*dlna-7de0 · kind: move · from: shaving · to: shorn · thread: ksQQiyL7bhhlQWWBOTDgVPEcpJLOAMA6yJIBxBCA0aLJyrhJPreUvVwLftHG*
+
+moved: shaving -> shorn
+
+#### 2026-12-18T03:06:33Z
+
+*dlna-7de0 · kind: change · section: fixed*
+
+Seeking near the end of a track no longer drops a DLNA TV with "unsupported format", and every track start and seek on a network speaker keeps its first seconds of audio and starts in well under a second.
