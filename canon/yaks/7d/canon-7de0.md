@@ -102,3 +102,9 @@ But unfortunately:
 picked up
 
 Shearing this for the Play-refusal fix (confirmed on the TV); the two remaining issues go to new yaks.
+
+#### 2026-12-18T02:10:04Z
+
+*dlna-7de0 · kind: verify · result: pass*
+
+verify: `cargo test -p canon-sink a_refused_play_is_moot` -> PASS (exit 0)
