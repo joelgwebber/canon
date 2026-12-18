@@ -112,3 +112,28 @@ The only thing I see in the server logs around `02:07:13-02:07:37 UTC` are some 
 2026-12-18T02:07:14.122377Z  INFO canon::players: player state player=default seq=37 state=Playing position_ms=95851
 2026-12-18T02:07:14.134762Z  INFO canon::players: player state player=default seq=37 state=Playing position_ms=95863
 ```
+
+#### 2026-12-18T02:41:56Z
+
+*Joel Webber*
+
+More data: I just restarted both serve/player, and seeking *does* seem to be working relatively more often. A seek or track change takes approximately 5s to be reflected on the TV, but often works fine, though the logs appear out of sync right after the track changes (eg, seek near-end; picks up after ~5s; wait for track audio to change -> logs show previous track for 5-10s before catching up).
+
+But it's still dropping the connection after some long seeks. Here's one example from the server logs:
+```
+2026-12-18T02:34:53.193214Z  INFO canon::players: player state player=default seq=20 state=Playing position_ms=11402
+2026-12-18T02:34:53.193257Z  INFO canon::players: player state player=default seq=20 state=Playing position_ms=11452
+2026-12-18T02:34:53.235613Z  INFO canon::players: player state player=default seq=21 state=Loading position_ms=11494
+2026-12-18T02:34:53.286923Z  INFO canon::audio: streaming "Migration" from tidal:324269943 (flac 24/48 kHz) at 100.552s
+2026-12-18T02:34:53.451029Z  INFO canon::players: player state player=default seq=22 state=Loading position_ms=98133
+2026-12-18T02:34:53.688926Z  INFO canon::players: player state player=default seq=22 state=Loading position_ms=98133
+2026-12-18T02:34:54.196748Z  INFO canon::players: player state player=default seq=22 state=Loading position_ms=98133
+```
+
+And the UI after it drops connection:
+```
+ … Migration — Guillaume Ferran · Jusant (Original Game Soundtrack)
+   1:38 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━─────── 1:50
+```
+
+Also note that there's no longer any error dialog on the TV when it disconnects, and the server stops emitting logs at `position_ms=98333`. Previously it would get stuck, but continue to emit logs at a fixed time, as though it still *thought* it was playing, but not advancing.
