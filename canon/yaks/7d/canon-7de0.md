@@ -1,7 +1,7 @@
 ---
 id: canon-7de0
 title: State bugs over DLNA connection to "Samsung QN95BA 55"
-status: shaving
+status: shorn
 type: bug
 priority: 2
 created: '2026-12-18T01:31:29Z'
@@ -114,3 +114,15 @@ verify: `cargo test -p canon-sink a_refused_play_is_moot` -> PASS (exit 0)
 *dlna-7de0*
 
 Done: next/prev and track changes no longer drop the Samsung TV (confirmed by Joel on the TV). Fix in 22f217e; evidence in the earlier note; verify PASS. Remaining issues moved to [canon-c9d7](/canon/yaks/c9/canon-c9d7.md) (art stuck on natural advance) and [canon-a778](/canon/yaks/a7/canon-a778.md) (seek loses the connection).
+
+#### 2026-12-18T02:10:20Z
+
+*dlna-7de0 · kind: move · from: shaving · to: shorn · thread: ksQQiyL7bhhlQWWBOTDgVPEcpJLOAMA6yJIBxBCA0aLJyrhJPreUvVwLftHG*
+
+moved: shaving -> shorn
+
+#### 2026-12-18T02:10:20Z
+
+*dlna-7de0 · kind: change · section: fixed*
+
+DLNA renderers that start a new track by themselves (Samsung TVs) no longer drop the session on every track change.
