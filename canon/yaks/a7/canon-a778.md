@@ -7,7 +7,7 @@ priority: 2
 created: '2026-12-18T02:10:13Z'
 tags:
 - dlna
-needs: human
+needs: agent
 ---
 
 Split from [canon-7de0](/canon/yaks/7d/canon-7de0.md). On the Samsung QN95BA 55 (DLNA, `192.168.0.117:9197`), seeking within a track often loses the session, and the TV shows "unsupported format".
@@ -52,3 +52,63 @@ Also seen once: on switching to the TV while it was paused on another controller
 asked: needs human
 
 Couldn't reproduce (seeks are clean in both serve and remote-player modes, see the last note). How were you seeking: TUI keys, held down, how far into the track? And does your server's output show anything around 02:05:55 and 02:07:13-02:07:37 UTC?
+
+#### 2026-12-18T02:30:03Z
+
+*Joel Webber · kind: answer · needs: agent*
+
+I'm seeking simply by clicking the timeline in the player TUI. If I seek a short distance, it often works, but if I jump significantly, it usually dies, with the Samsung saying "This file format is not supported". The server logs around one of these failed jumps just look like a pause:
+```
+2026-12-18T02:27:33.391615Z  INFO canon::players: player state player=default seq=59 state=Playing position_ms=34452
+2026-12-18T02:27:33.471905Z  INFO canon::players: player state player=default seq=60 state=Loading position_ms=34531
+2026-12-18T02:27:33.531035Z  INFO canon::audio: streaming "Castle in the Mist & You Were There (from ICO) - Instrumental Version" from tidal:220705041 (flac 16/44.1 kHz) at 267.763s
+2026-12-18T02:27:33.573311Z  INFO canon::players: player state player=default seq=61 state=Loading position_ms=267586
+2026-12-18T02:27:33.795926Z  INFO canon::players: player state player=default seq=61 state=Loading position_ms=267586
+2026-12-18T02:27:34.274380Z  INFO canon::players: player state player=default seq=61 state=Loading position_ms=267586
+2026-12-18T02:27:34.777200Z  INFO canon::players: player state player=default seq=61 state=Loading position_ms=267586
+2026-12-18T02:27:35.274101Z  INFO canon::players: player state player=default seq=61 state=Loading position_ms=267586
+```
+
+The only thing I see in the server logs around `02:07:13-02:07:37 UTC` are some discontinuities (presumably from seeking) with echoes of the track being played. What's weird, though, is that the track names don't match what was actually playing -- I had stopped my `canon player` that was playing things like _Vignette: Panacea_, but that's the name I'm seeing in the logs at these times, even though I was actually hearing _Backstabber_ on the Samsung TV:
+```
+2026-12-18T02:07:04.385134Z  INFO canon::players: player state player=default seq=31 state=Playing position_ms=28331
+2026-12-18T02:07:04.590874Z  INFO canon::players: player state player=default seq=32 state=Loading position_ms=28536
+2026-12-18T02:07:04.626940Z  INFO canon::players: player state player=default seq=32 state=Loading position_ms=28536
+2026-12-18T02:07:04.640560Z  INFO canon::audio: streaming "Vignette: Panacea" from tidal:382978058 (flac 24/44.1 kHz) at 57.949s
+2026-12-18T02:07:04.742384Z  INFO canon::players: player state player=default seq=33 state=Loading position_ms=55913
+2026-12-18T02:07:06.107502Z  INFO canon::players: player state player=default seq=33 state=Loading position_ms=55913
+2026-12-18T02:07:06.134578Z  INFO canon::players: player state player=default seq=33 state=Loading position_ms=55913
+2026-12-18T02:07:06.630844Z  INFO canon::players: player state player=default seq=33 state=Loading position_ms=55913
+2026-12-18T02:07:07.121906Z  INFO canon::players: player state player=default seq=33 state=Loading position_ms=55913
+2026-12-18T02:07:07.628647Z  INFO canon::players: player state player=default seq=33 state=Loading position_ms=55913
+2026-12-18T02:07:08.117840Z  INFO canon::players: player state player=default seq=33 state=Loading position_ms=55913
+2026-12-18T02:07:08.616797Z  INFO canon::players: player state player=default seq=33 state=Loading position_ms=55913
+2026-12-18T02:07:09.120221Z  INFO canon::players: player state player=default seq=33 state=Loading position_ms=55913
+2026-12-18T02:07:09.623444Z  INFO canon::players: player state player=default seq=33 state=Loading position_ms=55913
+2026-12-18T02:07:10.121793Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=55913
+2026-12-18T02:07:10.134936Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=55926
+2026-12-18T02:07:10.385732Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=56176
+2026-12-18T02:07:10.623161Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=56352
+2026-12-18T02:07:10.635306Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=56364
+2026-12-18T02:07:10.885204Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=56614
+2026-12-18T02:07:11.130365Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=57040
+2026-12-18T02:07:11.135743Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=57045
+2026-12-18T02:07:11.386522Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=57296
+2026-12-18T02:07:11.632679Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=57552
+2026-12-18T02:07:11.635072Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=57555
+2026-12-18T02:07:11.886203Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=57806
+2026-12-18T02:07:12.122671Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=58067
+2026-12-18T02:07:12.135867Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=58081
+2026-12-18T02:07:12.385097Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=58330
+2026-12-18T02:07:12.624545Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=58624
+2026-12-18T02:07:12.635617Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=58635
+2026-12-18T02:07:12.885046Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=58885
+2026-12-18T02:07:13.121844Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=59178
+2026-12-18T02:07:13.135070Z  INFO canon::players: player state player=default seq=34 state=Playing position_ms=59191
+2026-12-18T02:07:13.152401Z  INFO canon::players: player state player=default seq=35 state=Loading position_ms=59207
+2026-12-18T02:07:13.201937Z  INFO canon::audio: streaming "Vignette: Panacea" from tidal:382978058 (flac 24/44.1 kHz) at 98.704s
+2026-12-18T02:07:13.233416Z  INFO canon::players: player state player=default seq=36 state=Loading position_ms=95851
+2026-12-18T02:07:13.620524Z  INFO canon::players: player state player=default seq=36 state=Loading position_ms=95851
+2026-12-18T02:07:14.122377Z  INFO canon::players: player state player=default seq=37 state=Playing position_ms=95851
+2026-12-18T02:07:14.134762Z  INFO canon::players: player state player=default seq=37 state=Playing position_ms=95863
+```
