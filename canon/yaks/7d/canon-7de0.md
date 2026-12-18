@@ -53,3 +53,24 @@ Diagnosis: the connection loss is the TV refusing `Play` after a track change, n
 - rupnp drops the fault body of any non-200 reply, so canon only ever sees "status code 500", never the 701.
 
 Fix direction: a `Play` refused while the renderer is already `TRANSITIONING`/`PLAYING` is not a failed load; the poll and the consumer watchdog decide what happens next.
+
+#### 2026-12-18T01:46:36Z
+
+*dlna-7de0*
+
+Fix committed in the code repo's `main` as `22f217e` (in the Delta worktree; not yet in `~/src/canon`): [load_and_play](code:crates/canon-sink/src/dlna.rs#L293-L325). When `Play` is refused, it reads `GetTransportInfo`, and `TRANSITIONING`/`PLAYING` counts as success.
+
+Live check against the TV: a test daemon on `127.0.0.1:7399`, `--lan-port 7347`, player `t7de0`, with Joel's player paused first. It covered selecting the TV from `PAUSED_PLAYBACK`, `next`, a seek, a natural track end into the next track, another `next`, then pause, play, seek and pause.
+
+```text
+01:41:47 DEBUG dlna Play refused while the renderer starts by itself ... state=Some("TRANSITIONING")
+01:42:22 DEBUG dlna Play refused while the renderer starts by itself ... state=Some("TRANSITIONING")
+01:43:02 DEBUG dlna Play refused while the renderer starts by itself ... state=Some("TRANSITIONING")
+renderer session lost: 0 occurrences
+```
+
+After the transitions, the TV's `GetPositionInfo` reports `Glory Box` with the new album's `albumArtURI` and our new stream URI, and it is `PLAYING`. During the transition the stale `TrackURI` never caused a false takeover.
+
+Green bar: fmt clean; tests 500 passed, 0 failed; build OK. clippy shows 2 warnings that were there before this change (dead code in `firewall.rs` on the macOS test target), none from this one.
+
+Not verified: whether the TV *displays* the new art. The metadata is right; only someone at the TV can confirm it.
