@@ -7,6 +7,7 @@ priority: 2
 created: '2026-12-18T01:31:29Z'
 tags:
 - dlna
+needs: human
 ---
 
 Two issues:
@@ -74,3 +75,11 @@ After the transitions, the TV's `GetPositionInfo` reports `Glory Box` with the n
 Green bar: fmt clean; tests 500 passed, 0 failed; build OK. clippy shows 2 warnings that were there before this change (dead code in `firewall.rs` on the macOS test target), none from this one.
 
 Not verified: whether the TV *displays* the new art. The metadata is right; only someone at the TV can confirm it.
+
+#### 2026-12-18T01:46:36Z
+
+*dlna-7de0 · kind: ask · needs: human*
+
+asked: needs human
+
+Play-refusal fix is in (22f217e). With the fix running, does the TV's album art now change on each track (both next and a natural track end)? The metadata it reports is right; I can't see the screen. If yes, this can be shorn; if not, art is a separate display-side issue.
