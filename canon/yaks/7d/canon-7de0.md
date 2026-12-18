@@ -7,7 +7,7 @@ priority: 2
 created: '2026-12-18T01:31:29Z'
 tags:
 - dlna
-needs: human
+needs: agent
 ---
 
 Two issues:
@@ -83,3 +83,14 @@ Not verified: whether the TV *displays* the new art. The metadata is right; only
 asked: needs human
 
 Play-refusal fix is in (22f217e). With the fix running, does the TV's album art now change on each track (both next and a natural track end)? The metadata it reports is right; I can't see the screen. If yes, this can be shorn; if not, art is a separate display-side issue.
+
+#### 2026-12-18T02:08:43Z
+
+*Joel Webber · kind: answer · needs: agent*
+
+Good news: Next/prev now seem to work properly on the Samsung device.
+Better news: The album art updates when I change tracks manually.
+
+But unfortunately:
+- When we move from one track to the next *without* skipping, the album art remains stuck.
+- When I change positions *within* a track, it often loses connection (the Samsung displays an "unsupported format" error, so maybe something to do with stream integrity?)
