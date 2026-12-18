@@ -108,3 +108,9 @@ Shearing this for the Play-refusal fix (confirmed on the TV); the two remaining 
 *dlna-7de0 · kind: verify · result: pass*
 
 verify: `cargo test -p canon-sink a_refused_play_is_moot` -> PASS (exit 0)
+
+#### 2026-12-18T02:10:18Z
+
+*dlna-7de0*
+
+Done: next/prev and track changes no longer drop the Samsung TV (confirmed by Joel on the TV). Fix in 22f217e; evidence in the earlier note; verify PASS. Remaining issues moved to [canon-c9d7](/canon/yaks/c9/canon-c9d7.md) (art stuck on natural advance) and [canon-a778](/canon/yaks/a7/canon-a778.md) (seek loses the connection).
