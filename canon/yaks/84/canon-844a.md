@@ -1,7 +1,7 @@
 ---
 id: canon-844a
 title: canon player ignores the server's per-output mode; DLNA shows no track length
-status: shaving
+status: shorn
 type: bug
 priority: 2
 created: '2026-12-18T03:16:51Z'
@@ -56,3 +56,15 @@ New tests:
 *dlna-7de0 · kind: verify · result: pass*
 
 verify: `cargo test -p canon-api --test control_plane executor && cargo test -p canon-daemon a_renderer_is_told && cargo test -p canon-sink metadata` -> PASS (exit 0)
+
+#### 2026-12-18T03:23:10Z
+
+*dlna-7de0 · kind: move · from: shaving · to: shorn · thread: ksQQiyL7bhhlQWWBOTDgVPEcpJLOAMA6yJIBxBCA0aLJyrhJPreUvVwLftHG*
+
+moved: shaving -> shorn
+
+#### 2026-12-18T03:23:10Z
+
+*dlna-7de0 · kind: change · section: fixed*
+
+A remote `canon player` now honours the per-output flow/standard setting, so a TV in standard mode shows the right art on every track; DLNA TVs also show the track length.
