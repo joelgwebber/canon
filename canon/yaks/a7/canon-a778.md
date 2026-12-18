@@ -7,7 +7,6 @@ priority: 2
 created: '2026-12-18T02:10:13Z'
 tags:
 - dlna
-needs: agent
 ---
 
 Split from [canon-7de0](/canon/yaks/7d/canon-7de0.md). On the Samsung QN95BA 55 (DLNA, `192.168.0.117:9197`), seeking within a track often loses the session, and the TV shows "unsupported format".
@@ -137,3 +136,11 @@ And the UI after it drops connection:
 ```
 
 Also note that there's no longer any error dialog on the TV when it disconnects, and the server stops emitting logs at `position_ms=98333`. Previously it would get stuck, but continue to emit logs at a fixed time, as though it still *thought* it was playing, but not advancing.
+
+#### 2026-12-18T02:54:19Z
+
+*dlna-7de0 · kind: pickup*
+
+picked up
+
+Found it from Joel's answer: the long seeks land near the end of the track.
