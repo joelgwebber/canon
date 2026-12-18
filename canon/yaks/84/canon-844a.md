@@ -7,6 +7,7 @@ priority: 2
 created: '2026-12-18T03:16:51Z'
 tags:
 - dlna
+verify: cargo test -p canon-api --test control_plane executor && cargo test -p canon-daemon a_renderer_is_told && cargo test -p canon-sink metadata
 ---
 
 Joel switched the Samsung QN95BA to `standard` in the TUI, and the art still didn't change at natural track ends.
