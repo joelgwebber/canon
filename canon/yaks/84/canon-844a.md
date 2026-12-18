@@ -50,3 +50,9 @@ New tests:
 - `an_executor_is_sent_the_servers_settings_and_their_changes` (canon-api)
 - `a_renderer_is_told_the_length_of_the_stream_not_the_track` (controller)
 - `metadata_carries_the_stream_length_when_there_is_one` (dlna)
+
+#### 2026-12-18T03:23:04Z
+
+*dlna-7de0 · kind: verify · result: pass*
+
+verify: `cargo test -p canon-api --test control_plane executor && cargo test -p canon-daemon a_renderer_is_told && cargo test -p canon-sink metadata` -> PASS (exit 0)
