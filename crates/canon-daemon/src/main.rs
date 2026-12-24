@@ -18,6 +18,7 @@ mod audio;
 mod autoplay;
 mod control;
 mod controller;
+mod fetch;
 #[cfg(any(target_os = "linux", test))]
 mod firewall;
 #[cfg(target_os = "macos")]
@@ -189,6 +190,22 @@ enum Cmd {
         #[arg(long)]
         drop_session: bool,
     },
+    /// Save a track's stream, unchanged, to a local file, and print one JSON line describing it
+    /// (canon-92d1). The extension is replaced by the one the bytes call for (`.flac`, `.m4a`,
+    /// `.ogg`). Find Tidal ids with `canon tidal-get /v1/search/tracks query=...`.
+    Fetch {
+        /// The service the id belongs to.
+        #[arg(value_enum)]
+        service: fetch::FetchService,
+        /// The track id: Tidal's number, or Spotify's base62 id.
+        id: String,
+        /// Where to write the file; its extension is chosen from the stream.
+        #[arg(long)]
+        out: PathBuf,
+        /// Requested Tidal quality (clamped to what the account/client can serve).
+        #[arg(long, value_enum, default_value_t = QualityArg::Lossless)]
+        quality: QualityArg,
+    },
     /// An authenticated GET of any Tidal API path, printed as JSON (diagnostic): for reading an
     /// endpoint's real shape before modelling it. The country code is added for you.
     TidalGet {
@@ -335,6 +352,12 @@ async fn main() -> Result<(), BoxError> {
             run_resolve(&state_dir, &track_id, quality.into()).await
         }
         Cmd::TidalGet { path, query } => run_tidal_get(&state_dir, &path, &query).await,
+        Cmd::Fetch {
+            service,
+            id,
+            out,
+            quality,
+        } => fetch::run(&state_dir, service, &id, &out, quality.into()).await,
         Cmd::PlayFile {
             path,
             times,

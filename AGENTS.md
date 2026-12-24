@@ -101,7 +101,9 @@ library); don't copy credentials elsewhere, and for a signed-out check use an em
 - Other harnesses: `canon devices --secs 6` lists every discovered endpoint (one per
   protocol), `canon resolve <track>` shows what a Tidal track resolves to,
   `canon tidal-get <path> [key=value...]` prints any authenticated Tidal API reply (read an
-  endpoint's real shape before modelling it), and
+  endpoint's real shape before modelling it),
+  `canon fetch <tidal|spotify> <id> --out <path>` saves a track's stream unchanged to a file
+  (extension chosen from the bytes) and prints one JSON line about it, and
   `canon play-file <path> [--times N] [--script]` plays a local FLAC/M4A through the player actor
   and the engine with no daemon and no state dir, printing snapshots (`--script` reads
   `sleep`/`seek`/`pause`/`play`/`reopen`/`quit` lines from stdin), and
