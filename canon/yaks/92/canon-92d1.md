@@ -1,7 +1,7 @@
 ---
 id: canon-92d1
 title: 'canon fetch: save a track''s original stream to a file'
-status: shaving
+status: shorn
 type: task
 priority: 3
 created: '2026-12-24T20:31:38Z'
@@ -44,3 +44,15 @@ $ ffprobe sp.ogg -> vorbis 320k, 213.56 s; ffmpeg full decode: no errors
 Green bar: fmt clean, test and build pass, two new unit tests on the sniffer. Clippy shows two dead-code warnings in `firewall.rs` (`Port`, `check`) on macOS test builds; that module is `cfg(any(linux, test))` and untouched here, so they predate this change.
 
 Spotify gives no metadata yet (that needs the separate `spotify.web` catalog login); Tidal is the primary source for the mixtape.
+
+#### 2026-12-24T20:36:40Z
+
+*kroq-lead · kind: move · from: shaving · to: shorn · thread: ksQQZHGbyGrdS1GeIU6gRfDfqZLOAMo5E5IBxBCA0aLJyrhJPreUvVwLftHG*
+
+moved: shaving -> shorn
+
+#### 2026-12-24T20:36:40Z
+
+*kroq-lead · kind: change · section: added*
+
+`canon fetch <tidal|spotify> <id> --out <path>` saves a track's original stream to a local file and prints its metadata as JSON
