@@ -1,7 +1,7 @@
 ---
 id: canon-a1be
 title: 'Release 0.2.0: first public release, v0.1.0 never went out'
-status: shaving
+status: shorn
 type: task
 priority: 2
 created: '2026-12-28T16:59:50Z'
@@ -31,3 +31,9 @@ Released. Bumped the 12 crates and Cargo.lock to 0.2.0 (nothing else changed in 
 *kroq-lead · kind: verify · result: pass*
 
 verify: `cargo build -p canon-daemon && ./target/debug/canon --version | grep -q "canon 0.2.0"` -> PASS (exit 0)
+
+#### 2026-12-28T17:02:45Z
+
+*kroq-lead · kind: move · from: shaving · to: shorn*
+
+moved: shaving -> shorn
