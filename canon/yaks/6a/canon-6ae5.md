@@ -5,6 +5,7 @@ status: shaving
 type: bug
 priority: 2
 created: '2026-12-28T16:21:59Z'
+verify: cargo test -p canon-audio
 ---
 
 I'm guessing it stems from some sort of unhandled auth failure?
