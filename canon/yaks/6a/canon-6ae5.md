@@ -1,7 +1,7 @@
 ---
 id: canon-6ae5
 title: Streaming failures on my laptop
-status: hairy
+status: shaving
 type: bug
 priority: 2
 created: '2026-12-28T16:21:59Z'
@@ -92,3 +92,9 @@ Logs from recent failures on host `joel` (MacBook Pro):
 2026-12-28T16:19:32.019843Z  INFO canon::players: player state player=default seq=610 state=Idle position_ms=0
 ^C2026-12-28T16:19:33.532570Z  INFO canon: shutdown signal received; stopping
 ```
+
+#### 2026-12-28T16:35:52Z
+
+*kroq-lead · kind: move · from: hairy · to: shaving*
+
+moved: hairy -> shaving
