@@ -7,7 +7,7 @@ priority: 2
 created: '2026-12-18T02:10:12Z'
 tags:
 - dlna
-needs: human
+needs: agent
 ---
 
 Split from [canon-7de0](/canon/yaks/7d/canon-7de0.md). On the Samsung QN95BA 55 (DLNA, `192.168.0.117:9197`), album art changes when the track is changed by hand (next/prev), but stays on the old album when one track runs into the next.
@@ -68,3 +68,9 @@ Slaughtering as by design. Setting this output to `standard` is the switch for a
 *dlna-7de0 · kind: move · from: hairy · to: dead · thread: ksQQiyL7bhhlQWWBOTDgVPEcpJLOAMA6yJIBxBCA0aLJyrhJPreUvVwLftHG*
 
 moved: hairy -> dead
+
+#### 2026-12-28T16:37:05Z
+
+*kroq-lead · kind: answer · needs: agent*
+
+Dead.
