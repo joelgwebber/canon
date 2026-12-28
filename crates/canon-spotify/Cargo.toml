@@ -1,6 +1,6 @@
 [package]
 name = "canon-spotify"
-version = "0.1.0"
+version = "0.2.0"
 description = "Spotify Web API: OAuth PKCE login and a Catalog for a personal development-mode app."
 edition.workspace = true
 rust-version.workspace = true

@@ -1,6 +1,6 @@
 [package]
 name = "canon-protocol"
-version = "0.1.0"
+version = "0.2.0"
 description = "The WebSocket+JSON wire protocol: every type a client and the server exchange, and nothing that stores them."
 edition.workspace = true
 rust-version.workspace = true

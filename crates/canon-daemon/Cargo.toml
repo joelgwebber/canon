@@ -1,6 +1,6 @@
 [package]
 name = "canon-daemon"
-version = "0.1.0"
+version = "0.2.0"
 description = "The headless canon daemon binary."
 edition.workspace = true
 rust-version.workspace = true

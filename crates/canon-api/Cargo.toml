@@ -1,6 +1,6 @@
 [package]
 name = "canon-api"
-version = "0.1.0"
+version = "0.2.0"
 description = "Remote surface: the WebSocket+JSON control plane and the MCP tool layer over the core."
 edition.workspace = true
 rust-version.workspace = true

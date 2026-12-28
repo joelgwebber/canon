@@ -484,7 +484,7 @@ checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
 
 [[package]]
 name = "canon-api"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "axum",
@@ -504,7 +504,7 @@ dependencies = [
 
 [[package]]
 name = "canon-audio"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "canon-core",
  "cpal",
@@ -516,7 +516,7 @@ dependencies = [
 
 [[package]]
 name = "canon-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "serde",
@@ -529,7 +529,7 @@ dependencies = [
 
 [[package]]
 name = "canon-daemon"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "canon-api",
@@ -562,7 +562,7 @@ dependencies = [
 
 [[package]]
 name = "canon-library"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "canon-core",
@@ -577,7 +577,7 @@ dependencies = [
 
 [[package]]
 name = "canon-librespot"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -597,7 +597,7 @@ dependencies = [
 
 [[package]]
 name = "canon-musicbrainz"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "canon-core",
@@ -612,7 +612,7 @@ dependencies = [
 
 [[package]]
 name = "canon-protocol"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "canon-core",
  "serde",
@@ -621,7 +621,7 @@ dependencies = [
 
 [[package]]
 name = "canon-sink"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "axum",
@@ -641,7 +641,7 @@ dependencies = [
 
 [[package]]
 name = "canon-spotify"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -657,7 +657,7 @@ dependencies = [
 
 [[package]]
 name = "canon-tidal"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -675,7 +675,7 @@ dependencies = [
 
 [[package]]
 name = "canon-tui"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "canon-core",
