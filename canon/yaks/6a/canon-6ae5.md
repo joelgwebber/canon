@@ -99,3 +99,9 @@ Logs from recent failures on host `joel` (MacBook Pro):
 *kroq-lead · kind: move · from: hairy · to: shaving*
 
 moved: hairy -> shaving
+
+#### 2026-12-28T16:41:05Z
+
+*kroq-lead*
+
+Diagnosis (not auth). The "session was closed; signing in again" line is routine and succeeded; every Spotify track resolved and began streaming. The failure is the local output open: choose_config (canon-audio/src/engine.rs) demanded a device config with exactly the TRACK channel count, with no remixing. On macOS cpal reports f32 with the device total output channels, so any default output whose channels and default format are not the track channel count failed with "device has no f32 output config for 2 channels". open_session then retried 40 x 250ms = 10s per track before the player skipped it, so a queue burned ~10s per track and went Idle. Fresh canon player processes failed too (16:18:59, 16:19:41), so it was the device, not a stale process. Ruled out: stale CoreAudio state in a long-lived process (a long-lived cpal probe followed default-device flips); a 4-channel aggregate default (its default format is stereo, so the old code coped).
