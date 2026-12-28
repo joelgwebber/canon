@@ -5,6 +5,7 @@ status: shaving
 type: task
 priority: 2
 created: '2026-12-28T16:59:50Z'
+verify: cargo build -p canon-daemon && ./target/debug/canon --version | grep -q "canon 0.2.0"
 ---
 
 #### 2026-12-28T16:59:54Z
