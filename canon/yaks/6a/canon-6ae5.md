@@ -111,3 +111,9 @@ Diagnosis (not auth). The "session was closed; signing in again" line is routine
 *kroq-lead*
 
 Fix: the device decides its channel count and the engine remixes to it. New remix.rs (mono->stereo duplicates, ->mono averages, otherwise channels keep their place and extras are silent); pick_config is a pure function (track channel count if offered, else the device default, else nearest it offers; track rate if run, else the default rate, else the highest offered), unit-tested for a mono track on stereo speakers, a stereo track on a 1-channel 16kHz call-mode headset, an 8-channel display, and the 4-channel aggregate. The UnsupportedFormat error now names the device and everything it offered; the first failed open logs a warning. Kept the 10s retry deliberately: after this change UnsupportedFormat only means the device offers no f32 at all (a profile switch or display wake can look like that for a moment), and skipping a queued track on a glitch is worse than a short stall.
+
+#### 2026-12-28T16:41:05Z
+
+*kroq-lead*
+
+Evidence on the laptop that exhibited it. cargo test -p canon-audio: 25 unit tests pass (12 new). Before: aac_plain.m4a (mono) on the built-in speakers sat in loading for 10s then error. After: plays 0 -> ended at 2.043s (exact), as do a 6-channel FLAC (3.000s) and a stereo FLAC (4.000s, no remix logged); the ignored recovery test forced_reopen_keeps_playing passes with a mono source (reopen + remix). Through canon serve on --bind 127.0.0.1:7399 with sink local, the Spotify track from the log (Right In Front of Me) plays, seeks to 60s, pauses and resumes with no engine warnings. NOT verified: the original failing state itself. Every device here is 2-channel now, so a 1-channel call-mode headset or 8-channel sink could only be covered by unit tests. Left Shaving rather than shorn: needs Joel to play to the real device that failed (see what the log says about it).
