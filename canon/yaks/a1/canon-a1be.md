@@ -13,3 +13,9 @@ verify: cargo build -p canon-daemon && ./target/debug/canon --version | grep -q 
 *kroq-lead · kind: move · from: hairy · to: shaving*
 
 moved: hairy -> shaving
+
+#### 2026-12-28T17:01:20Z
+
+*kroq-lead · kind: verify · result: pass*
+
+verify: `cargo build -p canon-daemon && ./target/debug/canon --version | grep -q "canon 0.2.0"` -> PASS (exit 0)
