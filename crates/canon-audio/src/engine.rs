@@ -51,6 +51,7 @@ use tokio::sync::mpsc::UnboundedSender;
 
 use crate::clock::{FrameClock, frames_at};
 use crate::error::PlayError;
+use crate::remix::remix;
 use crate::resample::LinearResampler;
 
 /// Ring depth in milliseconds of audio.
@@ -645,8 +646,19 @@ fn run(
         let mut producer = session.producer;
         let device_rate = session.device_rate;
         let _stream = session.stream; // kept alive for the session
+        // The device decides how many channels it takes (canon-6ae5); frames are remixed to that
+        // before they are resampled, so the resampler and the ring work in device channels.
+        let device_channels = session.device_channels;
+        if device_channels != channels {
+            tracing::info!(
+                device = %session.device_name,
+                source_channels = channels,
+                device_channels,
+                "the device takes a different channel count than the track has; remixing"
+            );
+        }
         let mut resampler = (device_rate != source_rate)
-            .then(|| LinearResampler::new(source_rate, device_rate, channels));
+            .then(|| LinearResampler::new(source_rate, device_rate, device_channels));
 
         if reporter.is_none() {
             // Position = frames/device_rate is real elapsed time whether or not we resample.
@@ -700,6 +712,11 @@ fn run(
                     }
                 },
             };
+            let source = if device_channels == channels {
+                source
+            } else {
+                remix(&source, channels, device_channels)
+            };
             let samples = match resampler.as_mut() {
                 Some(r) => r.process(&source),
                 None => source,
@@ -710,7 +727,7 @@ fn run(
                 }
                 break 'feed; // device failed mid-push -> reopen
             }
-            fed += (samples.len() / channels as usize) as u64;
+            fed += (samples.len() / usize::from(device_channels)) as u64;
         }
 
         if ended {
@@ -883,6 +900,8 @@ struct Session {
     stream: cpal::Stream,
     producer: rtrb::Producer<f32>,
     device_rate: u32,
+    /// How many channels the device takes: the source's when it has them, else whatever it has.
+    device_channels: u16,
     device_name: String,
 }
 
@@ -896,13 +915,18 @@ fn open_session(
     controls: &Arc<Controls>,
 ) -> Result<Session, PlayError> {
     let mut last_err = PlayError::NoDevice;
-    for _ in 0..REOPEN_ATTEMPTS {
+    for attempt in 0..REOPEN_ATTEMPTS {
         if controls.stopped.load(Ordering::Relaxed) {
             return Err(PlayError::Device("stopped while opening device".into()));
         }
         match try_open_session(preferred_name, source_rate, channels, clock, controls) {
             Ok(session) => return Ok(session),
             Err(e) => {
+                if attempt == 0 {
+                    // Once, not per attempt: the retries are silent, so without this the log says
+                    // nothing until they run out, and then only the last error.
+                    tracing::warn!(error = %e, "the output device is not usable yet; retrying");
+                }
                 last_err = e;
                 std::thread::sleep(REOPEN_BACKOFF);
             }
@@ -919,14 +943,19 @@ fn try_open_session(
     controls: &Arc<Controls>,
 ) -> Result<Session, PlayError> {
     let (device, device_name) = resolve_device(preferred_name)?;
-    let (config, device_rate) = choose_config(&device, source_rate, channels)?;
+    let config = choose_config(&device, &device_name, source_rate, channels)?;
+    let device_rate = config.sample_rate.0;
+    // From here on `channels` is the device's: the ring, the callback and the frame clock all
+    // count in what the device takes, and the engine remixes the track's frames to it.
+    let device_channels = config.channels;
 
-    let ring_capacity = ((device_rate as usize * channels as usize * RING_MILLIS as usize) / 1000)
-        .max(channels as usize);
+    let ring_capacity =
+        ((device_rate as usize * usize::from(device_channels) * RING_MILLIS as usize) / 1000)
+            .max(usize::from(device_channels));
     let (producer, mut consumer) = rtrb::RingBuffer::<f32>::new(ring_capacity);
 
     let cb_clock = Arc::clone(clock);
-    let channels_usize = channels as usize;
+    let channels_usize = usize::from(device_channels);
     let cb_controls = Arc::clone(controls);
     let err_controls = Arc::clone(controls);
     let stream = device
@@ -967,6 +996,7 @@ fn try_open_session(
         stream,
         producer,
         device_rate,
+        device_channels,
         device_name,
     })
 }
@@ -989,41 +1019,131 @@ fn resolve_device(preferred_name: Option<&str>) -> Result<(cpal::Device, String)
     Ok((device, name))
 }
 
-/// Choose an `f32` output config: prefer the source rate (bit-perfect), else fall back to
-/// the device's default rate (the engine resamples to it).
+/// What a device says it can run: `f32` frames of `channels`, at any rate from `min_rate` to
+/// `max_rate`. Only the `f32` offers are kept; the engine feeds nothing else.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct Offer {
+    channels: u16,
+    min_rate: u32,
+    max_rate: u32,
+}
+
+/// The format [`pick_config`] settles on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct Pick {
+    channels: u16,
+    rate: u32,
+}
+
+/// Choose how to open a device for a track of `source_channels` at `source_rate`, given what it
+/// `offers` and its `default` format (`f32` channels and rate), or `None` when it has no `f32`
+/// output at all.
+///
+/// The device is opened as it is, and the engine remixes and resamples the track to fit
+/// (canon-6ae5): a track is mono and the speakers are stereo, a headset in call mode is mono and
+/// the track is stereo, a display has eight channels. Refusing to play over a channel count
+/// ended the track after ten seconds of retries.
+///
+/// *Channels:* the track's own count if the device offers it, else the device's default (the
+/// format it is already running), else the nearest it offers: the fewest that still hold every
+/// channel, or failing that the most it has.
+/// *Rate:* the track's own if the device runs at it with those channels (bit-perfect), else the
+/// device's default rate, else the highest the device offers.
+fn pick_config(
+    offers: &[Offer],
+    default: Option<(u16, u32)>,
+    source_rate: u32,
+    source_channels: u16,
+) -> Option<Pick> {
+    let channels = if offers.iter().any(|o| o.channels == source_channels) {
+        source_channels
+    } else if let Some((channels, _)) = default {
+        channels
+    } else {
+        let wanted = offers
+            .iter()
+            .map(|o| o.channels)
+            .filter(|&c| c >= source_channels)
+            .min();
+        wanted.or_else(|| offers.iter().map(|o| o.channels).max())?
+    };
+
+    let ours = || offers.iter().filter(move |o| o.channels == channels);
+    let rate = if ours().any(|o| o.min_rate <= source_rate && source_rate <= o.max_rate) {
+        source_rate
+    } else if let Some((c, rate)) = default
+        && c == channels
+    {
+        rate
+    } else {
+        ours().next()?.max_rate
+    };
+    Some(Pick { channels, rate })
+}
+
+/// Choose an `f32` output config for the device: see [`pick_config`].
 fn choose_config(
     device: &cpal::Device,
+    device_name: &str,
     source_rate: u32,
     channels: u16,
-) -> Result<(cpal::StreamConfig, u32), PlayError> {
-    let target = cpal::SampleRate(source_rate);
-    let ranges: Vec<_> = device
+) -> Result<cpal::StreamConfig, PlayError> {
+    let offers: Vec<Offer> = device
         .supported_output_configs()
         .map_err(|e| PlayError::Device(format!("query configs: {e}")))?
-        .filter(|r| r.channels() == channels && r.sample_format() == cpal::SampleFormat::F32)
+        .filter(|r| r.sample_format() == cpal::SampleFormat::F32)
+        .map(|r| Offer {
+            channels: r.channels(),
+            min_rate: r.min_sample_rate().0,
+            max_rate: r.max_sample_rate().0,
+        })
         .collect();
+    let default_config = device.default_output_config();
+    let default = default_config
+        .as_ref()
+        .ok()
+        .filter(|d| d.sample_format() == cpal::SampleFormat::F32)
+        .map(|d| (d.channels(), d.sample_rate().0));
 
-    // Exact source rate if the device supports it.
-    for range in &ranges {
-        if range.min_sample_rate() <= target && target <= range.max_sample_rate() {
-            return Ok(((*range).with_sample_rate(target).config(), source_rate));
-        }
+    match pick_config(&offers, default, source_rate, channels) {
+        Some(pick) => Ok(cpal::StreamConfig {
+            channels: pick.channels,
+            sample_rate: cpal::SampleRate(pick.rate),
+            buffer_size: cpal::BufferSize::Default,
+        }),
+        // Name the device and what it said: this is the error that turns up in a log from a
+        // laptop that was fine a minute ago, and "no config" alone doesn't say which device the
+        // default had become.
+        None => Err(PlayError::UnsupportedFormat(format!(
+            "{device_name:?} offers no f32 output (f32 configs: {}; default format: {})",
+            describe_offers(&offers),
+            match &default_config {
+                Ok(d) => format!(
+                    "{} channels, {} Hz, {:?}",
+                    d.channels(),
+                    d.sample_rate().0,
+                    d.sample_format()
+                ),
+                Err(e) => format!("unavailable: {e}"),
+            },
+        ))),
     }
-    // Otherwise the device's default rate (the engine resamples to it).
-    if let Ok(default) = device.default_output_config()
-        && default.sample_format() == cpal::SampleFormat::F32
-        && default.channels() == channels
-    {
-        let rate = default.sample_rate().0;
-        return Ok((default.config(), rate));
+}
+
+fn describe_offers(offers: &[Offer]) -> String {
+    if offers.is_empty() {
+        return "none".into();
     }
-    if let Some(range) = ranges.first() {
-        let rate = range.max_sample_rate();
-        return Ok(((*range).with_sample_rate(rate).config(), rate.0));
-    }
-    Err(PlayError::UnsupportedFormat(format!(
-        "device has no f32 output config for {channels} channels"
-    )))
+    offers
+        .iter()
+        .map(|o| {
+            format!(
+                "{} channels at {}-{} Hz",
+                o.channels, o.min_rate, o.max_rate
+            )
+        })
+        .collect::<Vec<_>>()
+        .join(", ")
 }
 
 /// Push all samples into the ring, parking on a full ring but bailing promptly on stop or
@@ -1065,5 +1185,153 @@ mod tests {
         assert!((1_000..=1_200).contains(&landed), "landed at {landed} ms");
         // (Opened forward-only this asset can't be read at all: its index is at the end, the
         // canon-6a92 case, which a seekable input also fixes.)
+    }
+
+    /// A device that offers `channels` at the given rate ranges, and runs at `default`.
+    fn offers(channels: u16, rates: &[(u32, u32)]) -> Vec<Offer> {
+        rates
+            .iter()
+            .map(|&(min_rate, max_rate)| Offer {
+                channels,
+                min_rate,
+                max_rate,
+            })
+            .collect()
+    }
+
+    /// The built-in speakers of the laptop this was found on: stereo, fixed rates, running at
+    /// 44.1 kHz.
+    fn speakers() -> Vec<Offer> {
+        offers(2, &[(44_100, 44_100), (48_000, 48_000), (96_000, 96_000)])
+    }
+
+    #[test]
+    fn a_track_the_device_runs_as_it_is_is_opened_as_it_is() {
+        let pick = pick_config(&speakers(), Some((2, 44_100)), 96_000, 2);
+        assert_eq!(
+            pick,
+            Some(Pick {
+                channels: 2,
+                rate: 96_000
+            })
+        );
+    }
+
+    #[test]
+    fn a_rate_the_device_lacks_falls_back_to_the_rate_it_is_running() {
+        let pick = pick_config(&speakers(), Some((2, 44_100)), 32_000, 2);
+        assert_eq!(
+            pick,
+            Some(Pick {
+                channels: 2,
+                rate: 44_100
+            })
+        );
+    }
+
+    /// canon-6ae5: a mono track on stereo-only speakers was refused (after ten seconds of retries)
+    /// for want of a one-channel config.
+    #[test]
+    fn a_mono_track_plays_on_stereo_speakers_at_its_own_rate() {
+        let pick = pick_config(&speakers(), Some((2, 48_000)), 44_100, 1);
+        assert_eq!(
+            pick,
+            Some(Pick {
+                channels: 2,
+                rate: 44_100
+            })
+        );
+    }
+
+    /// canon-6ae5: a headset in call mode is one channel at 16 kHz, and a stereo track was
+    /// refused for want of two.
+    #[test]
+    fn a_stereo_track_plays_on_a_mono_headset_at_the_rate_it_runs() {
+        let headset = offers(1, &[(16_000, 16_000)]);
+        let pick = pick_config(&headset, Some((1, 16_000)), 44_100, 2);
+        assert_eq!(
+            pick,
+            Some(Pick {
+                channels: 1,
+                rate: 16_000
+            })
+        );
+    }
+
+    #[test]
+    fn a_stereo_track_plays_on_an_eight_channel_display() {
+        let display = offers(8, &[(48_000, 48_000), (96_000, 96_000)]);
+        let pick = pick_config(&display, Some((8, 48_000)), 44_100, 2);
+        assert_eq!(
+            pick,
+            Some(Pick {
+                channels: 8,
+                rate: 48_000
+            })
+        );
+    }
+
+    /// An aggregate device that lists four channels but runs as a stereo pair: what it is running
+    /// as wins over what it lists, as it always did.
+    #[test]
+    fn what_the_device_is_running_as_wins_over_a_wider_list() {
+        let aggregate = offers(4, &[(44_100, 44_100), (48_000, 48_000)]);
+        let pick = pick_config(&aggregate, Some((2, 44_100)), 44_100, 2);
+        assert_eq!(
+            pick,
+            Some(Pick {
+                channels: 2,
+                rate: 44_100
+            })
+        );
+    }
+
+    #[test]
+    fn without_a_default_the_nearest_channel_count_that_holds_the_track_is_taken() {
+        let mut device = offers(1, &[(44_100, 44_100)]);
+        device.extend(offers(6, &[(44_100, 44_100)]));
+        device.extend(offers(4, &[(44_100, 44_100)]));
+        let pick = pick_config(&device, None, 44_100, 2).expect("a pick");
+        assert_eq!(pick.channels, 4);
+        // Nothing holds three channels' worth: the widest there is.
+        let narrow = {
+            let mut d = offers(1, &[(44_100, 44_100)]);
+            d.extend(offers(2, &[(44_100, 44_100)]));
+            d
+        };
+        assert_eq!(
+            pick_config(&narrow, None, 44_100, 6).map(|p| p.channels),
+            Some(2)
+        );
+    }
+
+    #[test]
+    fn without_a_default_or_a_matching_rate_the_highest_rate_offered_is_taken() {
+        let device = offers(2, &[(44_100, 48_000), (96_000, 192_000)]);
+        let pick = pick_config(&device, None, 32_000, 2);
+        assert_eq!(
+            pick,
+            Some(Pick {
+                channels: 2,
+                rate: 48_000
+            })
+        );
+    }
+
+    #[test]
+    fn a_device_with_no_f32_output_gets_no_pick() {
+        assert_eq!(pick_config(&[], None, 44_100, 2), None);
+    }
+
+    #[test]
+    fn a_device_known_only_by_its_default_is_opened_at_that() {
+        let pick = pick_config(&[], Some((2, 48_000)), 44_100, 2);
+        assert_eq!(
+            pick,
+            Some(Pick {
+                channels: 2,
+                rate: 48_000
+            })
+        );
     }
 }

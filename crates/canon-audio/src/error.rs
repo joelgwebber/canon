@@ -7,7 +7,8 @@ pub enum PlayError {
     Decode(String),
     /// No default output device is available.
     NoDevice,
-    /// The device offers no output configuration canon can use for the source's channel count.
+    /// The device offers no output configuration canon can use at all (not: none for this track's
+    /// channel count, which the engine remixes to fit).
     UnsupportedFormat(String),
     /// cpal failed to build or start the stream.
     Device(String),

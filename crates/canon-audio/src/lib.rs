@@ -9,6 +9,8 @@
 //!   callback is allocation/lock/syscall-free and only advances the engine's frame count, which
 //!   a reporter thread turns into [`canon_core::EngineEvent::LocalPosition`] (canon-5ce4).
 //! * **Resampling** ([`resample`]): when the device can't run at the source rate.
+//! * **Remixing** ([`remix`]): when the device takes a different number of channels than the
+//!   track has, which it decides, not the track.
 //! * **DSP** (canon-caae, not yet built): ReplayGain → EQ → crossfeed → volume, with crossfade at
 //!   joins; realtime-safe by construction.
 //!
@@ -23,6 +25,7 @@ pub mod decode;
 pub mod engine;
 mod error;
 pub mod pcm;
+pub mod remix;
 pub mod resample;
 
 pub use decode::{DecodeError, DecodeSummary, SeekableInput, decode};
