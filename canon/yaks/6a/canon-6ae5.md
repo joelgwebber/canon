@@ -1,12 +1,15 @@
 ---
 id: canon-6ae5
-title: Streaming failures
+title: Streaming failures on my laptop
 status: hairy
 type: bug
 priority: 2
 created: '2026-12-28T16:21:59Z'
 ---
 
+I'm guessing it stems from some sort of unhandled auth failure?
+
+Logs from recent failures on host `joel` (MacBook Pro):
 ```
 2026-12-28T16:18:02.852981Z  INFO canon::players: player state player=default seq=597 state=Loading position_ms=0
 2026-12-28T16:18:02.859597Z  INFO canon_librespot: spotify: the session was closed; signing in again
