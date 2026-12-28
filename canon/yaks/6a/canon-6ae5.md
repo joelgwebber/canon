@@ -123,3 +123,9 @@ Evidence on the laptop that exhibited it. cargo test -p canon-audio: 25 unit tes
 *kroq-lead · kind: verify · result: pass*
 
 verify: `cargo test -p canon-audio` -> PASS (exit 0)
+
+#### 2026-12-28T16:44:31Z
+
+*kroq-lead*
+
+Confirmed by Joel on the laptop that exhibited the failure: playback to the local output now works. Shearing on that plus the evidence in the notes above.
