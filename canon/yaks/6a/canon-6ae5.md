@@ -1,7 +1,7 @@
 ---
 id: canon-6ae5
 title: Streaming failures on my laptop
-status: shaving
+status: shorn
 type: bug
 priority: 2
 created: '2026-12-28T16:21:59Z'
@@ -129,3 +129,9 @@ verify: `cargo test -p canon-audio` -> PASS (exit 0)
 *kroq-lead*
 
 Confirmed by Joel on the laptop that exhibited the failure: playback to the local output now works. Shearing on that plus the evidence in the notes above.
+
+#### 2026-12-28T16:44:31Z
+
+*kroq-lead · kind: move · from: shaving · to: shorn*
+
+moved: shaving -> shorn
