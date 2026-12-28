@@ -1,8 +1,14 @@
 ---
 id: canon-a1be
 title: 'Release 0.2.0: first public release, v0.1.0 never went out'
-status: hairy
+status: shaving
 type: task
 priority: 2
 created: '2026-12-28T16:59:50Z'
 ---
+
+#### 2026-12-28T16:59:54Z
+
+*kroq-lead · kind: move · from: hairy · to: shaving*
+
+moved: hairy -> shaving
